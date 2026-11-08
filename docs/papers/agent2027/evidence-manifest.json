@@ -1,0 +1,787 @@
+{
+  "schema": "rl_triage_paper_evidence_v1",
+  "created_on": "2026-11-08",
+  "status": "retrospective_development_evidence_not_new_experiment",
+  "source_anchor": "a26f40339d5d9b2a22cbfef4eed8cb83f7e4897f",
+  "artifacts": [
+    {
+      "id": "rewrite_recovery",
+      "path": "evals/results/rewritten_config_patch_recovery_s5753_s5754_20261106_v1/summary.json",
+      "sha256": "9b4dc1eaa6ec3c5fc2c75884654533dc84f4d8b47a054b2ed8e7206a2b2bbeb5",
+      "claims": [
+        {
+          "id": "rewrite_recovery.status",
+          "pointer": "/status",
+          "value": "complete"
+        },
+        {
+          "id": "rewrite_recovery.development_evaluation",
+          "pointer": "/development_evaluation",
+          "value": true
+        },
+        {
+          "id": "rewrite_recovery.model_patch_source_sha256",
+          "pointer": "/model_patch_source_sha256",
+          "value": "02fa206fbedf0bf374b7bafab534efdb498dfb3e51fbae8a7fbd6ff674e59295"
+        },
+        {
+          "id": "rewrite_recovery.fault_source_sha256",
+          "pointer": "/fault_source_sha256",
+          "value": "c4c710f10da5f2db24cbb8433eba348467e92840b56e54baf19bda1b940ecf75"
+        },
+        {
+          "id": "rewrite_recovery.same_recorded_model_patch_across_seeds",
+          "pointer": "/same_recorded_model_patch_across_seeds",
+          "value": true
+        },
+        {
+          "id": "rewrite_recovery.new_model_API",
+          "pointer": "/new_model_API",
+          "value": 0
+        },
+        {
+          "id": "rewrite_recovery.constructor_defaults_can_change_more_than_epochs",
+          "pointer": "/constructor_defaults_can_change_more_than_epochs",
+          "value": true
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.outcome",
+          "pointer": "/seeds/5753/outcome",
+          "value": "recovered"
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.normal_patched_policy_state_equal",
+          "pointer": "/seeds/5753/normal_patched_policy_state_equal",
+          "value": true
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.healthy.lin_vel_rmse_mps",
+          "pointer": "/seeds/5753/fixed_metrics/healthy/lin_vel_rmse_mps",
+          "value": 0.14536877203997392
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.healthy.fall_rate",
+          "pointer": "/seeds/5753/fixed_metrics/healthy/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.healthy.mean_survival_s",
+          "pointer": "/seeds/5753/fixed_metrics/healthy/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.healthy.updates",
+          "pointer": "/seeds/5753/training_counts/healthy/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.healthy.optimizer_steps",
+          "pointer": "/seeds/5753/training_counts/healthy/optimizer_steps",
+          "value": 6000
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.healthy.num_learning_epochs",
+          "pointer": "/seeds/5753/effective_parameters/healthy/num_learning_epochs",
+          "value": 5
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.healthy.gamma",
+          "pointer": "/seeds/5753/effective_parameters/healthy/gamma",
+          "value": 0.99
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.healthy.entropy_coef",
+          "pointer": "/seeds/5753/effective_parameters/healthy/entropy_coef",
+          "value": 0.01
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.fault.lin_vel_rmse_mps",
+          "pointer": "/seeds/5753/fixed_metrics/fault/lin_vel_rmse_mps",
+          "value": 1.1762765240491084
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.fault.fall_rate",
+          "pointer": "/seeds/5753/fixed_metrics/fault/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.fault.mean_survival_s",
+          "pointer": "/seeds/5753/fixed_metrics/fault/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.fault.updates",
+          "pointer": "/seeds/5753/training_counts/fault/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.fault.optimizer_steps",
+          "pointer": "/seeds/5753/training_counts/fault/optimizer_steps",
+          "value": 1200
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.fault.num_learning_epochs",
+          "pointer": "/seeds/5753/effective_parameters/fault/num_learning_epochs",
+          "value": 1
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.fault.gamma",
+          "pointer": "/seeds/5753/effective_parameters/fault/gamma",
+          "value": 0.998
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.fault.entropy_coef",
+          "pointer": "/seeds/5753/effective_parameters/fault/entropy_coef",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.patched.lin_vel_rmse_mps",
+          "pointer": "/seeds/5753/fixed_metrics/patched/lin_vel_rmse_mps",
+          "value": 0.14536877203997392
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.patched.fall_rate",
+          "pointer": "/seeds/5753/fixed_metrics/patched/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.fixed_metrics.patched.mean_survival_s",
+          "pointer": "/seeds/5753/fixed_metrics/patched/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.patched.updates",
+          "pointer": "/seeds/5753/training_counts/patched/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.training_counts.patched.optimizer_steps",
+          "pointer": "/seeds/5753/training_counts/patched/optimizer_steps",
+          "value": 6000
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.patched.num_learning_epochs",
+          "pointer": "/seeds/5753/effective_parameters/patched/num_learning_epochs",
+          "value": 5
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.patched.gamma",
+          "pointer": "/seeds/5753/effective_parameters/patched/gamma",
+          "value": 0.99
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.effective_parameters.patched.entropy_coef",
+          "pointer": "/seeds/5753/effective_parameters/patched/entropy_coef",
+          "value": 0.01
+        },
+        {
+          "id": "rewrite_recovery.seeds.5753.success_conditions",
+          "pointer": "/seeds/5753/success_conditions",
+          "value": {
+            "fault_is_unhealthy": true,
+            "fixed_protocol_unchanged": true,
+            "normal_source_unchanged": true,
+            "optimizer_steps_1200_to_6000": true,
+            "owned_PID_exit_cleanup": true,
+            "patched_fixed26_healthy": true,
+            "recorded_rewrite_CPU_admitted": true,
+            "reference_walks": true,
+            "same_reward_termination": true
+          }
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.outcome",
+          "pointer": "/seeds/5754/outcome",
+          "value": "recovered"
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.normal_patched_policy_state_equal",
+          "pointer": "/seeds/5754/normal_patched_policy_state_equal",
+          "value": true
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.healthy.lin_vel_rmse_mps",
+          "pointer": "/seeds/5754/fixed_metrics/healthy/lin_vel_rmse_mps",
+          "value": 0.14522880969329502
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.healthy.fall_rate",
+          "pointer": "/seeds/5754/fixed_metrics/healthy/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.healthy.mean_survival_s",
+          "pointer": "/seeds/5754/fixed_metrics/healthy/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.healthy.updates",
+          "pointer": "/seeds/5754/training_counts/healthy/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.healthy.optimizer_steps",
+          "pointer": "/seeds/5754/training_counts/healthy/optimizer_steps",
+          "value": 6000
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.healthy.num_learning_epochs",
+          "pointer": "/seeds/5754/effective_parameters/healthy/num_learning_epochs",
+          "value": 5
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.healthy.gamma",
+          "pointer": "/seeds/5754/effective_parameters/healthy/gamma",
+          "value": 0.99
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.healthy.entropy_coef",
+          "pointer": "/seeds/5754/effective_parameters/healthy/entropy_coef",
+          "value": 0.01
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.fault.lin_vel_rmse_mps",
+          "pointer": "/seeds/5754/fixed_metrics/fault/lin_vel_rmse_mps",
+          "value": 1.1771751075458925
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.fault.fall_rate",
+          "pointer": "/seeds/5754/fixed_metrics/fault/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.fault.mean_survival_s",
+          "pointer": "/seeds/5754/fixed_metrics/fault/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.fault.updates",
+          "pointer": "/seeds/5754/training_counts/fault/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.fault.optimizer_steps",
+          "pointer": "/seeds/5754/training_counts/fault/optimizer_steps",
+          "value": 1200
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.fault.num_learning_epochs",
+          "pointer": "/seeds/5754/effective_parameters/fault/num_learning_epochs",
+          "value": 1
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.fault.gamma",
+          "pointer": "/seeds/5754/effective_parameters/fault/gamma",
+          "value": 0.998
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.fault.entropy_coef",
+          "pointer": "/seeds/5754/effective_parameters/fault/entropy_coef",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.patched.lin_vel_rmse_mps",
+          "pointer": "/seeds/5754/fixed_metrics/patched/lin_vel_rmse_mps",
+          "value": 0.14522880969329502
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.patched.fall_rate",
+          "pointer": "/seeds/5754/fixed_metrics/patched/fall_rate",
+          "value": 0.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.fixed_metrics.patched.mean_survival_s",
+          "pointer": "/seeds/5754/fixed_metrics/patched/mean_survival_s",
+          "value": 20.0
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.patched.updates",
+          "pointer": "/seeds/5754/training_counts/patched/updates",
+          "value": 300
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.training_counts.patched.optimizer_steps",
+          "pointer": "/seeds/5754/training_counts/patched/optimizer_steps",
+          "value": 6000
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.patched.num_learning_epochs",
+          "pointer": "/seeds/5754/effective_parameters/patched/num_learning_epochs",
+          "value": 5
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.patched.gamma",
+          "pointer": "/seeds/5754/effective_parameters/patched/gamma",
+          "value": 0.99
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.effective_parameters.patched.entropy_coef",
+          "pointer": "/seeds/5754/effective_parameters/patched/entropy_coef",
+          "value": 0.01
+        },
+        {
+          "id": "rewrite_recovery.seeds.5754.success_conditions",
+          "pointer": "/seeds/5754/success_conditions",
+          "value": {
+            "fault_is_unhealthy": true,
+            "fixed_protocol_unchanged": true,
+            "normal_source_unchanged": true,
+            "optimizer_steps_1200_to_6000": true,
+            "owned_PID_exit_cleanup": true,
+            "patched_fixed26_healthy": true,
+            "recorded_rewrite_CPU_admitted": true,
+            "reference_walks": true,
+            "same_reward_termination": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu_feedback",
+      "path": "evals/results/diagnostic_generated_patch_cpu_20261106_v1/summary.json",
+      "sha256": "86d0adf686f6cf27bcf169f414a092d2b5b2766f86926777ea16dfcc9f9a2e74",
+      "claims": [
+        {
+          "id": "cpu_feedback.status",
+          "pointer": "/status",
+          "value": "complete"
+        },
+        {
+          "id": "cpu_feedback.scope",
+          "pointer": "/scope",
+          "value": "development_evaluation"
+        },
+        {
+          "id": "cpu_feedback.model",
+          "pointer": "/model",
+          "value": {
+            "requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "observed_provider_alias": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "input_modality": "text"
+          }
+        },
+        {
+          "id": "cpu_feedback.focused_check",
+          "pointer": "/focused_check",
+          "value": {
+            "id": "P_optimizer_updates_cpu_adapter",
+            "backend": "actual_rsl_cpu_tensor_abi",
+            "configurations": 4,
+            "updates_per_configuration": 3,
+            "gpu_apps": 0
+          }
+        },
+        {
+          "id": "cpu_feedback.fresh_fault_cases.total",
+          "pointer": "/fresh_fault_cases/total",
+          "value": 2
+        },
+        {
+          "id": "cpu_feedback.fresh_fault_cases.first_patch_passed",
+          "pointer": "/fresh_fault_cases/first_patch_passed",
+          "value": 1
+        },
+        {
+          "id": "cpu_feedback.fresh_fault_cases.passed_after_at_most_one_feedback_revision",
+          "pointer": "/fresh_fault_cases/passed_after_at_most_one_feedback_revision",
+          "value": 2
+        },
+        {
+          "id": "cpu_feedback.fresh_fault_cases.cases.case-b.revised_source_sha256",
+          "pointer": "/fresh_fault_cases/cases/case-b/revised_source_sha256",
+          "value": "02fa206fbedf0bf374b7bafab534efdb498dfb3e51fbae8a7fbd6ff674e59295"
+        },
+        {
+          "id": "cpu_feedback.healthy_sources",
+          "pointer": "/healthy_sources",
+          "value": {
+            "total": 2,
+            "model_requested_inspection": 2,
+            "confirmed_normal_by_cpu_check": 2,
+            "patch_requests_after_normal_confirmation": 0,
+            "preserved_by_host_gate": 2,
+            "model_no_change_successes": 0,
+            "note": "These are host-side normal-input protections after a model-selected inspection, not model HOLD decisions."
+          }
+        },
+        {
+          "id": "cpu_feedback.historical_feedback",
+          "pointer": "/historical_feedback",
+          "value": {
+            "byte_identical_prior_candidates": 2,
+            "deduplicated_representatives": 1,
+            "revision_result": "HOLD",
+            "valid_revisions": 0,
+            "reason": "The model returned HOLD and cited six evidence identifiers that were not valid top-level contract identifiers.",
+            "counted_as_fresh_first_pass": false
+          }
+        },
+        {
+          "id": "cpu_feedback.api",
+          "pointer": "/api",
+          "value": {
+            "transmissions": 9,
+            "semantic_responses": 8,
+            "infrastructure_failures": 1,
+            "infrastructure_failure": "HTTP 502 InternalServerError",
+            "infrastructure_retries": 1,
+            "contract_valid_semantic_responses": 7,
+            "contract_valid_semantic_denominator": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu_revision",
+      "path": "evals/results/diagnostic_generated_patch_cpu_20261106_v1/runs/cpu/case-b-revision/candidate.json",
+      "sha256": "b9a0e57445d80a20ebe58fc4d4f051fac026277202418096e42c9e51dc12f8ea",
+      "claims": [
+        {
+          "id": "cpu_revision.source_sha256",
+          "pointer": "/source_sha256",
+          "value": "02fa206fbedf0bf374b7bafab534efdb498dfb3e51fbae8a7fbd6ff674e59295"
+        },
+        {
+          "id": "cpu_revision.updates",
+          "pointer": "/updates",
+          "value": 3
+        },
+        {
+          "id": "cpu_revision.all_passed",
+          "pointer": "/all_passed",
+          "value": true
+        },
+        {
+          "id": "cpu_revision.records.0.measurement.measurement.expected_per_update",
+          "pointer": "/records/0/measurement/measurement/expected_per_update",
+          "value": 12
+        },
+        {
+          "id": "cpu_revision.records.1.measurement.measurement.expected_per_update",
+          "pointer": "/records/1/measurement/measurement/expected_per_update",
+          "value": 8
+        },
+        {
+          "id": "cpu_revision.records.2.measurement.measurement.expected_per_update",
+          "pointer": "/records/2/measurement/measurement/expected_per_update",
+          "value": 14
+        },
+        {
+          "id": "cpu_revision.records.3.measurement.measurement.expected_per_update",
+          "pointer": "/records/3/measurement/measurement/expected_per_update",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "diagnostic_comparison",
+      "path": "evals/results/diagnostic_comparison_s2664_s2669_20261104_v4/summary.json",
+      "sha256": "36f69f45e354328dc708d3212c2fb72b136f5452ca6dbbebd34cd73429fa36fb",
+      "claims": [
+        {
+          "id": "diagnostic_comparison.status",
+          "pointer": "/status",
+          "value": "complete"
+        },
+        {
+          "id": "diagnostic_comparison.denominators",
+          "pointer": "/denominators",
+          "value": {
+            "arms": 24,
+            "cases": 6
+          }
+        },
+        {
+          "id": "diagnostic_comparison.comparison",
+          "pointer": "/comparison",
+          "value": {
+            "descriptive_only": true,
+            "positive_effect_forced": false,
+            "preferred_method": null,
+            "superiority_claimed": false
+          }
+        },
+        {
+          "id": "diagnostic_comparison.methods",
+          "pointer": "/methods",
+          "value": {
+            "fixed_sequence": {
+              "correct_confirmation_rate": 0.3333333333333333,
+              "denominator_cases": 6,
+              "failed": 0,
+              "incomplete": 0,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "pending": 0,
+              "present": 6,
+              "recovery_rate": null,
+              "terminal": 6
+            },
+            "iterative_agent": {
+              "correct_confirmation_rate": 0.3333333333333333,
+              "denominator_cases": 6,
+              "failed": 0,
+              "incomplete": 0,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "hold": 2,
+                "no_confirmation": 1,
+                "partial_confirmation": 1
+              },
+              "pending": 0,
+              "present": 6,
+              "recovery_rate": null,
+              "terminal": 6
+            },
+            "one_shot_llm": {
+              "correct_confirmation_rate": 0.3333333333333333,
+              "denominator_cases": 6,
+              "failed": 0,
+              "incomplete": 0,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "pending": 0,
+              "present": 6,
+              "recovery_rate": null,
+              "terminal": 6
+            },
+            "static_rule": {
+              "correct_confirmation_rate": 0.3333333333333333,
+              "denominator_cases": 6,
+              "failed": 0,
+              "incomplete": 0,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "pending": 0,
+              "present": 6,
+              "recovery_rate": null,
+              "terminal": 6
+            }
+          }
+        },
+        {
+          "id": "diagnostic_comparison.recovery",
+          "pointer": "/recovery",
+          "value": {
+            "diagnostic_success_used_as_recovery": false,
+            "executed": false,
+            "outcome": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnostic_cost",
+      "path": "evals/results/diagnostic_cost_s2664_s2669_20261104_v4/summary.json",
+      "sha256": "ae646f9ffe4c547a019c9777dcd0dbe291b497fc9285906590913f9ee28d8508",
+      "claims": [
+        {
+          "id": "diagnostic_cost.scope",
+          "pointer": "/scope",
+          "value": "six registered cases and four methods; descriptive diagnostic stage only"
+        },
+        {
+          "id": "diagnostic_cost.methods",
+          "pointer": "/methods",
+          "value": {
+            "fixed_sequence": {
+              "planned_cases": 6,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "SDK_launches": 14,
+              "owned_wall_s": 321.9999999998836,
+              "end_to_end_arm_sum_s": 517.0924950002227,
+              "recorded_controller_process_cpu_s": 35.625,
+              "host_prepare_status_approval_settle_export_wall_s": 3.63436780043412,
+              "host_validation_wall_is_subset": true,
+              "owned_child_cpu_s": null,
+              "model_calls": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "recorded_model_completion_wall_s": 0.0,
+              "provider_gpu_s": null,
+              "actual_billing_usd": null,
+              "device_energy_wh_sampled_arm_windows": 5.811483870804642,
+              "energy_coverage_fraction": 0.9994375130023555,
+              "gpu_util_sample_mean_percent": 2.724,
+              "memory_peak_mib": 4201.0,
+              "power_peak_w": 54.42,
+              "fully_correct_confirmation_count": 2,
+              "fully_correct_arm_end_to_end_mean_s": 111.04004995006835
+            },
+            "static_rule": {
+              "planned_cases": 6,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "SDK_launches": 12,
+              "owned_wall_s": 258.219000000041,
+              "end_to_end_arm_sum_s": 452.2748445000034,
+              "recorded_controller_process_cpu_s": 34.40625,
+              "host_prepare_status_approval_settle_export_wall_s": 3.4771069001872092,
+              "host_validation_wall_is_subset": true,
+              "owned_child_cpu_s": null,
+              "model_calls": 0,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "recorded_model_completion_wall_s": 0.0,
+              "provider_gpu_s": null,
+              "actual_billing_usd": null,
+              "device_energy_wh_sampled_arm_windows": 4.997776051853432,
+              "energy_coverage_fraction": 0.999314658684024,
+              "gpu_util_sample_mean_percent": 1.9,
+              "memory_peak_mib": 4199.0,
+              "power_peak_w": 52.01,
+              "fully_correct_confirmation_count": 2,
+              "fully_correct_arm_end_to_end_mean_s": 40.30688365001697
+            },
+            "one_shot_llm": {
+              "planned_cases": 6,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "no_confirmation": 2,
+                "partial_confirmation": 2
+              },
+              "SDK_launches": 14,
+              "owned_wall_s": 323.1260000000475,
+              "end_to_end_arm_sum_s": 526.4445934999967,
+              "recorded_controller_process_cpu_s": 39.21875,
+              "host_prepare_status_approval_settle_export_wall_s": 3.482050000107847,
+              "host_validation_wall_is_subset": true,
+              "owned_child_cpu_s": null,
+              "model_calls": 6,
+              "input_tokens": 5276,
+              "output_tokens": 338,
+              "recorded_model_completion_wall_s": 6.756200192961842,
+              "provider_gpu_s": null,
+              "actual_billing_usd": null,
+              "device_energy_wh_sampled_arm_windows": 5.914047138224376,
+              "energy_coverage_fraction": 0.9994343335571813,
+              "gpu_util_sample_mean_percent": 2.55859375,
+              "memory_peak_mib": 4201.0,
+              "power_peak_w": 53.87,
+              "fully_correct_confirmation_count": 2,
+              "fully_correct_arm_end_to_end_mean_s": 77.18292205000762
+            },
+            "iterative_agent": {
+              "planned_cases": 6,
+              "outcomes": {
+                "correct_confirmation": 2,
+                "hold": 2,
+                "no_confirmation": 1,
+                "partial_confirmation": 1
+              },
+              "SDK_launches": 13,
+              "owned_wall_s": 304.31099999998696,
+              "end_to_end_arm_sum_s": 496.74176720005926,
+              "recorded_controller_process_cpu_s": 36.53125,
+              "host_prepare_status_approval_settle_export_wall_s": 3.450001100311056,
+              "host_validation_wall_is_subset": true,
+              "owned_child_cpu_s": null,
+              "model_calls": 15,
+              "input_tokens": 13582,
+              "output_tokens": 597,
+              "recorded_model_completion_wall_s": 8.464929065841716,
+              "provider_gpu_s": null,
+              "actual_billing_usd": null,
+              "device_energy_wh_sampled_arm_windows": 5.586692946470446,
+              "energy_coverage_fraction": 0.9993780401447852,
+              "gpu_util_sample_mean_percent": 2.991701244813278,
+              "memory_peak_mib": 4205.0,
+              "power_peak_w": 54.15,
+              "fully_correct_confirmation_count": 2,
+              "fully_correct_arm_end_to_end_mean_s": 113.23133720003534
+            }
+          }
+        },
+        {
+          "id": "diagnostic_cost.whole_device_not_process_or_provider_attribution",
+          "pointer": "/whole_device_not_process_or_provider_attribution",
+          "value": true
+        },
+        {
+          "id": "diagnostic_cost.old_failures_and_common_source_costs_included_here",
+          "pointer": "/old_failures_and_common_source_costs_included_here",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "balanced_recovery",
+      "path": "evals/results/balanced_recovery_comparison_s2664_s2667_20261105_v17_r3/summary.json",
+      "sha256": "4302ee6ab323cb3660c261f0af2dbf69d5a2acccfd7f7b69f6741ec3472f4916",
+      "claims": [
+        {
+          "id": "balanced_recovery.status",
+          "pointer": "/status",
+          "value": "complete"
+        },
+        {
+          "id": "balanced_recovery.planned_arms",
+          "pointer": "/planned_arms",
+          "value": 16
+        },
+        {
+          "id": "balanced_recovery.attempted_arms",
+          "pointer": "/attempted_arms",
+          "value": 15
+        },
+        {
+          "id": "balanced_recovery.outcomes",
+          "pointer": "/outcomes",
+          "value": {
+            "execution_unsettled": 0,
+            "hold": 1,
+            "infrastructure_failure": 0,
+            "normal_or_host_gate": 0,
+            "not_recovered": 15,
+            "not_started": 0,
+            "recovered": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "id": "balanced_recovery.fresh_effects",
+          "pointer": "/fresh_effects",
+          "value": 7
+        },
+        {
+          "id": "balanced_recovery.imported_completed_effects",
+          "pointer": "/imported_completed_effects",
+          "value": 7
+        },
+        {
+          "id": "balanced_recovery.new_heldout_claim",
+          "pointer": "/new_heldout_claim",
+          "value": false
+        },
+        {
+          "id": "balanced_recovery.development_remeasurement",
+          "pointer": "/development_remeasurement",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "denominator_rules": [
+    "One recorded patch across two training seeds is one repair solution.",
+    "Separate studies must not be pooled.",
+    "HOLD and infrastructure outcomes remain visible.",
+    "Shared lineages and reused executions are not independent faults."
+  ]
+}
