@@ -460,3 +460,102 @@ def advance(
 def source_fact_sha256(value: object) -> str:
     raw = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def typed_proposal_schema(
+    available_candidates: Sequence[str],
+    public_facts: Mapping[str, object],
+    candidate_fact_ids: Mapping[str, Sequence[str]],
+    observation_fact_ids: Sequence[str],
+) -> dict:
+    """후보·mechanics·observation 역할을 별도 typed 필드로 고정한다."""
+    facts = _source_facts(public_facts)
+    available = list(available_candidates)
+    observations = list(observation_fact_ids)
+    if set(candidate_fact_ids) != set(available):
+        raise ValueError("candidate fact map must exactly cover available candidates")
+    if len(set(observations)) != len(observations) or any(item not in facts for item in observations):
+        raise ValueError("observation fact IDs must be unique known facts")
+    candidate_values = {item for values in candidate_fact_ids.values() for item in values}
+    if candidate_values.intersection(observations):
+        raise ValueError("candidate mechanics and observation fact roles must be disjoint")
+    branches = []
+    for candidate_id in available:
+        mechanics = list(candidate_fact_ids[candidate_id])
+        if not mechanics or any(item not in facts for item in mechanics):
+            raise ValueError("candidate mechanics facts must be non-empty known facts")
+        observation_schema = (
+            {"type": "string", "enum": observations}
+            if observations
+            else {"type": "null", "enum": [None]}
+        )
+        branches.append(
+            {
+                "type": "object",
+                "required": [
+                    "candidate_id",
+                    "mechanics_fact_id",
+                    "observation_fact_id",
+                    "reason",
+                ],
+                "properties": {
+                    "candidate_id": {"const": candidate_id},
+                    "mechanics_fact_id": {"type": "string", "enum": mechanics},
+                    "observation_fact_id": observation_schema,
+                    "reason": {"type": "string", "minLength": 1},
+                },
+                "additionalProperties": False,
+            }
+        )
+    return {"oneOf": branches}
+
+
+def bind_typed_proposal(
+    raw: object,
+    public_facts: Mapping[str, object],
+    available_candidates: Sequence[str],
+    candidate_fact_ids: Mapping[str, Sequence[str]],
+    observation_fact_ids: Sequence[str],
+) -> dict:
+    """typed ID의 권한·역할을 검증하고 host 원본 값과 결합한다."""
+    facts = _source_facts(public_facts)
+    available = list(available_candidates)
+    observations = list(observation_fact_ids)
+    expected = {"candidate_id", "mechanics_fact_id", "observation_fact_id", "reason"}
+    if not isinstance(raw, Mapping) or set(raw) != expected:
+        raise ValueError("proposal fields do not match the typed citation contract")
+    candidate_id = raw["candidate_id"]
+    if candidate_id not in available or set(candidate_fact_ids) != set(available):
+        raise ValueError("candidate is outside the available bounded catalog")
+    mechanics_id = raw["mechanics_fact_id"]
+    if mechanics_id not in candidate_fact_ids[candidate_id] or mechanics_id not in facts:
+        raise ValueError("mechanics fact is not authorized for the selected candidate")
+    observation_id = raw["observation_fact_id"]
+    if observations:
+        if observation_id not in observations or observation_id not in facts:
+            raise ValueError("observation fact is not an authorized runtime observation")
+    elif observation_id is not None:
+        raise ValueError("observation fact must be null when no observation is available")
+    if observation_id == mechanics_id:
+        raise ValueError("mechanics and observation fact roles must be disjoint")
+    reason = raw["reason"]
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("proposal reason must be non-empty")
+    citations = [{"id": mechanics_id, "value": facts[mechanics_id], "role": "mechanics"}]
+    if observation_id is not None:
+        citations.append(
+            {"id": observation_id, "value": facts[observation_id], "role": "observation"}
+        )
+    return {
+        "candidate_id": candidate_id,
+        "mechanics_fact_id": mechanics_id,
+        "observation_fact_id": observation_id,
+        "citations": citations,
+        "reason": reason.strip(),
+        "citation_mode": "typed_fact_ids_host_binds_exact_values",
+        "native_diagnosis": {
+            "action": "hold",
+            "reason": "domain_not_registered_for_native_six_mechanism_diagnosis",
+            "synthetic_ranking_created": False,
+        },
+    }

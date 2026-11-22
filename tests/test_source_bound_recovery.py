@@ -100,3 +100,45 @@ def test_bounded_state_prevents_repeats_and_preserves_hold_option():
             max_attempts=3,
             adoption_threshold_met=False,
         )
+
+
+def test_typed_schema_and_binding_keep_candidate_and_observation_roles_disjoint():
+    facts, candidate_facts = fixture()
+    observations = ["receipt:baseline:collision_count"]
+    schema = G.typed_proposal_schema(
+        list(candidate_facts), facts, candidate_facts, observations
+    )
+    phase = schema["oneOf"][1]["properties"]
+    assert phase["mechanics_fact_id"]["enum"] == [
+        "candidate:phase_25:mechanics.phase"
+    ]
+    assert phase["observation_fact_id"]["enum"] == observations
+    raw = {
+        "candidate_id": "phase_25",
+        "mechanics_fact_id": "candidate:phase_25:mechanics.phase",
+        "observation_fact_id": observations[0],
+        "reason": "typed",
+    }
+    bound = G.bind_typed_proposal(
+        raw, facts, list(candidate_facts), candidate_facts, observations
+    )
+    assert bound["citations"] == [
+        {"id": "candidate:phase_25:mechanics.phase", "value": 25, "role": "mechanics"},
+        {"id": observations[0], "value": 3, "role": "observation"},
+    ]
+    assert bound["native_diagnosis"]["synthetic_ranking_created"] is False
+
+
+def test_typed_no_observation_requires_null_and_wrong_candidate_fact_is_rejected():
+    facts, candidate_facts = fixture()
+    raw = {
+        "candidate_id": "phase_25",
+        "mechanics_fact_id": "candidate:phase_25:mechanics.phase",
+        "observation_fact_id": None,
+        "reason": "no observation",
+    }
+    bound = G.bind_typed_proposal(raw, facts, list(candidate_facts), candidate_facts, [])
+    assert bound["observation_fact_id"] is None
+    raw["mechanics_fact_id"] = "candidate:no_intervention:mechanics.change"
+    with pytest.raises(ValueError, match="not authorized"):
+        G.bind_typed_proposal(raw, facts, list(candidate_facts), candidate_facts, [])

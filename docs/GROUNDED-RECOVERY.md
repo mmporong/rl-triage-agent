@@ -9,5 +9,6 @@
 - `no_intervention`은 예산을 소비하지 않는 HOLD 선택이다.
 - 도메인 adapter가 만든 receipt는 원본 등록 probe가 아니다. 원본 진단의 실행 권한을 만들지 않는다.
 - 공개 개발 receipt는 선택 이후에만 다음 제안의 fact로 추가한다.
+- 등록되지 않은 도메인은 `typed_proposal_schema`와 `bind_typed_proposal`을 사용한다. 모델은 후보 ID와 mechanics·observation fact ID를 각각 하나씩 고른다. native 여섯 가설 순위를 만들지 않고 HOLD 경계를 기록한다.
 
 이 모듈은 모델 호출, 파일 쓰기, 시뮬레이션 실행을 수행하지 않는다. provider 원문 보존과 source hash 검증은 host adapter가 담당한다.
