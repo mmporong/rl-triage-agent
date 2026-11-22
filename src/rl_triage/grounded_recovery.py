@@ -6,12 +6,16 @@ GPU 실행과 결과 파일의 출처·프로세스 소유권 검증은 실행 �
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 import math
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
 
+from rl_triage import active_diagnosis as AD
+from rl_triage import probe_loop as PL
 from rl_triage import recovery as RC
-
 
 PROTOCOL = "fixed_eval_v1"
 TASK = "Isaac-Velocity-Flat-Unitree-Go2-v0"
@@ -286,3 +290,173 @@ def summarize_triplet(reports: dict) -> dict:
         "claims": dict(CLAIMS),
         "scope": SCOPE,
     }
+
+
+def _source_scalar(value: object) -> bool:
+    return isinstance(value, (str, bool, int, float)) and not (
+        isinstance(value, float) and not math.isfinite(value)
+    )
+
+
+def _source_facts(facts: Mapping[str, object]) -> dict[str, object]:
+    if not isinstance(facts, Mapping):
+        raise ValueError("facts must be an object")
+    clean = {}
+    for fact_id, value in facts.items():
+        if not isinstance(fact_id, str) or not fact_id or not _source_scalar(value):
+            raise ValueError("facts need non-empty string IDs and finite JSON scalar values")
+        clean[fact_id] = value
+    return clean
+
+
+def proposal_schema(
+    available_candidates: Sequence[str],
+    public_facts: Mapping[str, object],
+    candidate_fact_ids: Mapping[str, Sequence[str]],
+) -> dict:
+    """후보별 branch로 다른 후보의 mechanics fact 인용을 문법에서 제외한다."""
+    facts = _source_facts(public_facts)
+    available = list(available_candidates)
+    if (
+        not available
+        or any(not isinstance(item, str) or not item for item in available)
+        or len(set(available)) != len(available)
+    ):
+        raise ValueError("available candidates must be unique non-empty strings")
+    if set(candidate_fact_ids) != set(available):
+        raise ValueError("candidate fact map must exactly cover available candidates")
+    all_candidate_facts = {
+        fact_id for values in candidate_fact_ids.values() for fact_id in values
+    }
+    shared = sorted(set(facts) - all_candidate_facts)
+    branches = []
+    for candidate_id in available:
+        own = list(candidate_fact_ids[candidate_id])
+        if not own or any(fact_id not in facts for fact_id in own):
+            raise ValueError("candidate facts must be non-empty known fact IDs")
+        branches.append(
+            {
+                "type": "object",
+                "required": ["candidate_id", "ranking", "claim_ids", "reason"],
+                "properties": {
+                    "candidate_id": {"const": candidate_id},
+                    "ranking": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": list(PL.MECHANISMS)},
+                        "minItems": len(PL.MECHANISMS),
+                        "maxItems": len(PL.MECHANISMS),
+                        "uniqueItems": True,
+                    },
+                    "claim_ids": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": sorted({*shared, *own})},
+                        "minItems": 2,
+                        "uniqueItems": True,
+                    },
+                    "reason": {"type": "string", "minLength": 1},
+                },
+                "additionalProperties": False,
+            }
+        )
+    return {"oneOf": branches}
+
+
+def bind_fact_ids(
+    raw: object,
+    public_facts: Mapping[str, object],
+    available_candidates: Sequence[str],
+    candidate_fact_ids: Mapping[str, Sequence[str]],
+    *,
+    receipt_prefix: str = "receipt:",
+) -> dict:
+    """모델이 고른 ID를 host 값과 결합해 원본 native HOLD 계약으로 검증한다."""
+    facts = _source_facts(public_facts)
+    available = list(available_candidates)
+    expected = {"candidate_id", "ranking", "claim_ids", "reason"}
+    if not isinstance(raw, Mapping) or set(raw) != expected:
+        raise ValueError("proposal fields do not match the ID citation contract")
+    candidate_id = raw["candidate_id"]
+    if candidate_id not in available:
+        raise ValueError("candidate is outside the available bounded catalog")
+    if set(candidate_fact_ids) != set(available):
+        raise ValueError("candidate fact map must exactly cover available candidates")
+    own = set(candidate_fact_ids[candidate_id])
+    claim_ids = raw["claim_ids"]
+    if (
+        not isinstance(claim_ids, list)
+        or len(claim_ids) < 2
+        or len(claim_ids) != len(set(claim_ids))
+        or any(not isinstance(fact_id, str) or fact_id not in facts for fact_id in claim_ids)
+    ):
+        raise ValueError("claim IDs are unknown, duplicated, or incomplete")
+    if not own.intersection(claim_ids):
+        raise ValueError("proposal must cite the selected candidate mechanics")
+    receipt_ids = [fact_id for fact_id in facts if fact_id.startswith(receipt_prefix)]
+    if receipt_ids and not any(fact_id.startswith(receipt_prefix) for fact_id in claim_ids):
+        raise ValueError("proposal must cite an available runtime receipt")
+    claims = [{"id": fact_id, "value": facts[fact_id]} for fact_id in claim_ids]
+    native = AD.validate_decision(
+        {
+            "ranking": raw["ranking"],
+            "probe": None,
+            "action": "hold",
+            "reason": raw["reason"],
+            "claims": claims,
+            "expected_outcomes": {},
+        },
+        {"facts": facts, "observed": [], "budget_left": 0},
+    )
+    return {
+        "candidate_id": candidate_id,
+        "claim_ids": list(claim_ids),
+        "claims": claims,
+        "reason": raw["reason"].strip(),
+        "native_decision": native,
+        "citation_mode": "model_selects_public_fact_ids_host_binds_exact_values",
+    }
+
+
+def bounded_candidate_ids(
+    catalog: Sequence[str], attempted: Sequence[str], no_intervention_id: str, max_attempts: int
+) -> list[str]:
+    """미시도 후보와 예산을 소비하지 않는 HOLD 선택을 반환한다."""
+    if max_attempts < 0:
+        raise ValueError("max_attempts must be non-negative")
+    candidates, used = list(catalog), list(attempted)
+    if len(set(candidates)) != len(candidates) or len(set(used)) != len(used):
+        raise ValueError("catalog and attempted IDs must not contain duplicates")
+    if no_intervention_id not in candidates or any(item not in candidates for item in used):
+        raise ValueError("catalog does not cover the recovery state")
+    if len(used) >= max_attempts:
+        return [no_intervention_id]
+    return [item for item in candidates if item == no_intervention_id or item not in used]
+
+
+def advance(
+    attempted: Sequence[str],
+    candidate_id: str,
+    *,
+    no_intervention_id: str,
+    max_attempts: int,
+    adoption_threshold_met: bool | None,
+) -> dict:
+    """도메인 receipt 의미를 해석하지 않고 bounded loop 상태만 전이한다."""
+    used = list(attempted)
+    if candidate_id == no_intervention_id:
+        return {"attempted": used, "status": "hold_no_intervention", "adopted": None}
+    if candidate_id in used:
+        raise ValueError("candidate intervention was already attempted")
+    if len(used) >= max_attempts:
+        raise ValueError("candidate attempt budget is exhausted")
+    if not isinstance(adoption_threshold_met, bool):
+        raise ValueError("an intervention proposal needs a host adoption verdict")
+    used.append(candidate_id)
+    if adoption_threshold_met:
+        return {"attempted": used, "status": "adopted", "adopted": candidate_id}
+    status = "budget_exhausted" if len(used) >= max_attempts else "continue"
+    return {"attempted": used, "status": status, "adopted": None}
+
+
+def source_fact_sha256(value: object) -> str:
+    raw = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(raw.encode()).hexdigest()
