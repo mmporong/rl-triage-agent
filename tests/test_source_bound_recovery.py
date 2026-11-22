@@ -142,3 +142,55 @@ def test_typed_no_observation_requires_null_and_wrong_candidate_fact_is_rejected
     raw["mechanics_fact_id"] = "candidate:no_intervention:mechanics.change"
     with pytest.raises(ValueError, match="not authorized"):
         G.bind_typed_proposal(raw, facts, list(candidate_facts), candidate_facts, [])
+
+
+def test_eligible_recovery_excludes_failed_controller_and_attempted_repairs_in_order():
+    catalog = ["failed", "repair-b", "repair-a", "repair-c"]
+    assert G.eligible_recovery_candidates(catalog, ["failed"], ["repair-b"], 3) == [
+        "repair-a",
+        "repair-c",
+    ]
+    assert G.eligible_recovery_candidates(catalog, ["failed"], ["repair-b"], 1) == []
+    with pytest.raises(ValueError, match="roles must be disjoint"):
+        G.eligible_recovery_candidates(catalog, ["failed"], ["failed"], 3)
+
+
+def test_validated_recovery_requires_all_strict_cases_and_zero_collisions():
+    state = G.advance_validated_recovery(
+        [],
+        "repair-a",
+        ["repair-a", "repair-b"],
+        max_attempts=3,
+        development_case_count=3,
+        strict_success_count=2,
+        body_collision_count=0,
+    )
+    assert state == {
+        "attempted": ["repair-a"],
+        "status": "continue",
+        "adopted": None,
+        "strict_development_gate_met": False,
+    }
+    adopted = G.advance_validated_recovery(
+        ["repair-a"],
+        "repair-b",
+        ["repair-b"],
+        max_attempts=3,
+        development_case_count=3,
+        strict_success_count=3,
+        body_collision_count=0,
+    )
+    assert adopted["status"] == "adopted"
+    assert adopted["adopted"] == "repair-b"
+    assert adopted["strict_development_gate_met"] is True
+    collision = G.advance_validated_recovery(
+        [],
+        "repair-a",
+        ["repair-a"],
+        max_attempts=1,
+        development_case_count=3,
+        strict_success_count=3,
+        body_collision_count=1,
+    )
+    assert collision["status"] == "budget_exhausted"
+    assert collision["adopted"] is None

@@ -559,3 +559,82 @@ def bind_typed_proposal(
             "synthetic_ranking_created": False,
         },
     }
+
+
+def eligible_recovery_candidates(
+    catalog: Sequence[str],
+    completed_inadequate: Sequence[str],
+    attempted: Sequence[str],
+    max_attempts: int,
+) -> list[str]:
+    """Return ordered, untried repairs after excluding known-inadequate controls.
+
+    ``completed_inadequate`` is host evidence, not a model preference.  It lets a
+    caller mark the controller that produced the observed failure as ineligible
+    before requesting a recovery proposal.
+    """
+    candidates = list(catalog)
+    inadequate = list(completed_inadequate)
+    used = list(attempted)
+    if (
+        not candidates
+        or any(not isinstance(item, str) or not item for item in candidates)
+        or len(set(candidates)) != len(candidates)
+    ):
+        raise ValueError("catalog must contain unique non-empty candidate IDs")
+    if len(set(inadequate)) != len(inadequate) or len(set(used)) != len(used):
+        raise ValueError("completed-inadequate and attempted IDs must be unique")
+    if any(item not in candidates for item in inadequate + used):
+        raise ValueError("recovery state contains an ID outside the catalog")
+    if set(inadequate).intersection(used):
+        raise ValueError("completed-inadequate and attempted roles must be disjoint")
+    if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 0:
+        raise ValueError("max_attempts must be a non-negative integer")
+    if len(used) >= max_attempts:
+        return []
+    excluded = set(inadequate + used)
+    return [item for item in candidates if item not in excluded]
+
+
+def advance_validated_recovery(
+    attempted: Sequence[str],
+    candidate_id: str,
+    eligible_candidates: Sequence[str],
+    *,
+    max_attempts: int,
+    development_case_count: int,
+    strict_success_count: int,
+    body_collision_count: int,
+) -> dict:
+    """Advance one repair only when every development case passes strict safety."""
+    used = list(attempted)
+    eligible = list(eligible_candidates)
+    if candidate_id not in eligible:
+        raise ValueError("candidate is not eligible for this recovery step")
+    if candidate_id in used:
+        raise ValueError("candidate intervention was already attempted")
+    if len(set(eligible)) != len(eligible):
+        raise ValueError("eligible candidate IDs must be unique")
+    counts = (max_attempts, development_case_count, strict_success_count, body_collision_count)
+    if any(isinstance(value, bool) or not isinstance(value, int) for value in counts):
+        raise ValueError("recovery counts must be integers")
+    if max_attempts < 0 or development_case_count <= 0:
+        raise ValueError("recovery budget and development case count are invalid")
+    if not 0 <= strict_success_count <= development_case_count or body_collision_count < 0:
+        raise ValueError("development receipt counts are outside their valid range")
+    if len(used) >= max_attempts:
+        raise ValueError("candidate attempt budget is exhausted")
+    used.append(candidate_id)
+    gate = strict_success_count == development_case_count and body_collision_count == 0
+    if gate:
+        status = "adopted"
+        adopted = candidate_id
+    else:
+        status = "budget_exhausted" if len(used) >= max_attempts else "continue"
+        adopted = None
+    return {
+        "attempted": used,
+        "status": status,
+        "adopted": adopted,
+        "strict_development_gate_met": gate,
+    }
