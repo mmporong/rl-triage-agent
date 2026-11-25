@@ -1,0 +1,30 @@
+{
+  "schema": "novel_actor_reset_expansion_v2",
+  "registered_on": "2026-11-26",
+  "purpose": "보상 좌표계 결함(F1)을 고친 뒤 그대로 이어 학습과 actor 마지막 층 재설정 이어 학습의 회복 여부를 새 seed 여덟 개로 넓혀 확인한다. KRoC 2027 2쪽 논문의 새 seed 자료로 쓴다.",
+  "design_disclosure": "기존 결과를 본 뒤 등록한다. 그대로 이어 학습은 seed 2027·2026·2028·2063·2064에서 회복 0/5, actor 마지막 층 재설정은 seed 2026·2028에서 1/2와 seed 2063·2064에서 2/2, 단축 예산 seed 2090·2091의 100·150·200회는 0/2였다.",
+  "batches": {
+    "v2a": {"seeds": [8201, 8202], "protocol": "bench/protocols/novel_actor_reset_confirmation_v2a.json", "runner": "evals/novel_actor_reset_confirmation_v2a.py"},
+    "v2b": {"seeds": [8203, 8204], "protocol": "bench/protocols/novel_actor_reset_confirmation_v2b.json", "runner": "evals/novel_actor_reset_confirmation_v2b.py"},
+    "v2c": {"seeds": [8205, 8206], "protocol": "bench/protocols/novel_actor_reset_confirmation_v2c.json", "runner": "evals/novel_actor_reset_confirmation_v2c.py"},
+    "v2d": {"seeds": [8207, 8208], "protocol": "bench/protocols/novel_actor_reset_confirmation_v2d.json", "runner": "evals/novel_actor_reset_confirmation_v2d.py"}
+  },
+  "batch_design": "묶음마다 v1(novel_actor_reset_confirmation_v1.json)과 같은 과제·결함·교정·환경 수 4096·학습 300회·고정 행동 평가·판정 대역을 쓴다. 실행기는 v1에서 seed·tag·프로토콜 경로·비공개 폴더·child 경로만 바꾼 사본이다. 묶음을 나눈 이유는 한 묶음의 실행 계약 실패가 다른 묶음을 무효로 만들지 않게 하기 위해서다.",
+  "execution_order": ["v2a", "v2b", "v2c", "v2d"],
+  "pooled_reporting": {
+    "rule": "result.json이 complete인 묶음의 seed를 모두 합쳐 arm별 회복 수와 평가 수를 보고한다. 완결되지 않은 묶음은 사유와 함께 제외로 적고 그 seed를 다시 쓰지 않는다. 묶음이나 seed를 결과를 보고 고르지 않는다.",
+    "arms": ["continuation", "actor_last_layer_reset"],
+    "also_report": ["seed별 선속도·회전속도 RMSE와 낙상률", "같은 seed 정상 학습(NONE source)의 고정 평가", "묶음별 등록 예측 일치 여부"]
+  },
+  "pooled_prediction": {
+    "continuation": "회복 1/8 이하",
+    "actor_last_layer_reset": "회복 6/8 이상"
+  },
+  "restart_reference": "각 seed의 NONE source는 결함 없는 코드로 처음부터 300회 학습한 실행이다. 고친 뒤 처음부터 재학습한 경우와 같은 학습 조건이므로, 재학습의 회복 수는 NONE source 가운데 정상 보행 판정을 받은 수로 보고한다. 별도 재학습 arm은 돌리지 않는다.",
+  "semantic_retries": 0,
+  "model_calls": 0,
+  "limits": [
+    "Go2 평지 과제와 보상 좌표계 결함 한 종류의 확인이다",
+    "원인 메커니즘·다른 결함·다른 로봇으로의 일반화·계산 절감을 주장하지 않는다"
+  ]
+}
