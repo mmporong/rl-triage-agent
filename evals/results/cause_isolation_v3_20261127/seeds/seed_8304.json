@@ -1,0 +1,406 @@
+{
+  "schema": "public_cause_isolation_v3_seed_v1",
+  "seed": 8304,
+  "batch": "d",
+  "evaluation": {
+    "protocol": "fixed_eval_v1",
+    "protocol_sha256_lf": "8d24652eeed47f462d78244fceec785164b7695e5b757ae8a4e9bd7947aa8a46",
+    "horizon_s": 20.0,
+    "standstill_lin_vel_rmse_mps": 1.1766968108291043,
+    "walk_fraction": 0.5,
+    "reference_fall_max": 0.05
+  },
+  "source_precondition": {
+    "NONE": {
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.14641777431887404,
+        "yaw_rate_rmse_radps": 0.2836731660267735
+      },
+      "checkpoint_sha256": "aae115666da5af0caaa02e239ff1c218dc44e70536b2c708e9a3ce8a969cc017",
+      "source_evaluation_sha256_lf": "a7c243b3c28c0978a029efd576b8d50819c32ddc84de5b317d9e521839677bcf"
+    },
+    "F1": {
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 1.1804357517762902,
+        "yaw_rate_rmse_radps": 0.6711703308961566
+      },
+      "checkpoint_sha256": "2c1b4807dc4e4e1104789ab8f88e1f7ff60c55ea5656282c4c3b842f983b69b2",
+      "source_evaluation_sha256_lf": "61bda14317a4a8496254419b2f77cc7cf08ec035cbe6a03dbed8e85d152b1131"
+    },
+    "none_walks": true,
+    "f1_label": "unhealthy"
+  },
+  "paired_source_checkpoint_sha256": "2c1b4807dc4e4e1104789ab8f88e1f7ff60c55ea5656282c4c3b842f983b69b2",
+  "arms": {
+    "fresh_actor_clone": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 1.1720314430081038,
+        "yaw_rate_rmse_radps": 0.5065212853318979
+      },
+      "prediction": "not_recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "43e6f85f11e9cfec833c8894e8a8669ffc99f4faae0caa69c66084c7ef71bdc6",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "fresh_actor_clone",
+        "reset_seed": 148304,
+        "target_modules": [
+          "actor.0",
+          "actor.2",
+          "actor.4",
+          "actor.6"
+        ],
+        "target_parameter_count": 8,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true,
+        "config": {
+          "rollout_steps": 480,
+          "fit_steps": 12000,
+          "batch_size": 8192,
+          "learning_rate": 0.001,
+          "lr_drop_steps": [
+            8000,
+            11000
+          ],
+          "lr_drop_factor": 0.3,
+          "holdout_fraction": 0.1
+        },
+        "rollout": {
+          "steps": 480,
+          "num_envs": 4096,
+          "samples": 1966080,
+          "observation_dim": 48,
+          "action_dim": 12
+        },
+        "fit": {
+          "train_samples": 1769472,
+          "holdout_samples": 196608,
+          "final_train_loss": 0.0011639972217381,
+          "holdout_r2": 0.9979698487198854,
+          "holdout_relative_error": 0.01964543473489357
+        }
+      },
+      "clone_validity": {
+        "valid": true,
+        "fit_gate": true,
+        "behavior_gate": true,
+        "step0_against_fault_source": "healthy",
+        "step0_against_none_source": "unhealthy",
+        "fit": {
+          "train_samples": 1769472,
+          "holdout_samples": 196608,
+          "final_train_loss": 0.0011639972217381,
+          "holdout_r2": 0.9979698487198854,
+          "holdout_relative_error": 0.01964543473489357
+        },
+        "step0_metrics": {
+          "fall_rate": 0.0,
+          "mean_survival_s": 20.0,
+          "lin_vel_rmse_mps": 1.1837238706063429,
+          "yaw_rate_rmse_radps": 0.6055691543514286
+        },
+        "step0_checkpoint_sha256": "ca8060e7199d5ec3c98e0432010ef02a3a188decfdbdbe9e76b82ce9780cc4f5"
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio",
+          "err_yaw_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": false
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "e96d2e0c2e2b09ee218b1c219e5275c5bfd2dd0d83738bd588765000f5471671",
+        "intervention": "87b10aba1fb29fc4cceec66dedc80590672923029d584483ebc88626c70acd07",
+        "training_receipt": "df4c56665f41c35fee41767e7702c438144e8b87a0b9d2bbdcc485cf99fc3510",
+        "fixed_evaluation": "ec96300a92ce34bd218b2b73cd490d1047bfe6259b7f29e6f4820caf56b603c8",
+        "step0_evaluation": "1c4819309522df092b4af59681d3d1e0696ec564dcd7838c6433dfb3cee1c724"
+      }
+    },
+    "actor_last_layer_half": {
+      "label": "recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.16511899942162428,
+        "yaw_rate_rmse_radps": 0.15890860146027075
+      },
+      "prediction": "recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "ccf0dc61e8b5117328e0d8863a2ab00e367dc43aa54017a720bec1d01aa1c7ac",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_combination",
+        "reset_seed": 128304,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true,
+        "keep": 0.5,
+        "fresh": 0.5,
+        "norms": {
+          "before": 1.6716107491307657,
+          "fresh": 1.9976846257913397,
+          "after": 1.291901459476717,
+          "relative_displacement": 0.7853639589664138
+        }
+      },
+      "verdict": {
+        "label": "healthy",
+        "failed": [],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": true,
+          "err_yaw_ratio": true
+        }
+      },
+      "tracking_checks_passed": true,
+      "source_artifact_sha256_lf": {
+        "manifest": "7ba0f9f7e680a11871c03d387963d4a2b480f2eecc31cd93bc118fc7c1914ac0",
+        "intervention": "03dd1a7422db693fa914400d1cdbe363e73a3d22f7aea2c54703c058a639f497",
+        "training_receipt": "7846bd6465ca53a6ee86d7fb562282130371d7a9580d3df679c124fff4ac3fb1",
+        "fixed_evaluation": "b2ffe29f91892ab611981249d55671558e7cd1c1a1cb2cf4d4058971f243eea7"
+      }
+    },
+    "actor_last_layer_sum": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.011538461782038212,
+        "mean_survival_s": 19.792730712890627,
+        "lin_vel_rmse_mps": 1.1514928747528963,
+        "yaw_rate_rmse_radps": 0.3357581169783339
+      },
+      "prediction": "not_recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "a2b11656517dbe06f59b20188a45751f51ae2342cc43c2f687ae5018ea80fdba",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_combination",
+        "reset_seed": 128304,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true,
+        "keep": 1.0,
+        "fresh": 1.0,
+        "norms": {
+          "before": 1.6716107491307657,
+          "fresh": 1.9976846257913397,
+          "after": 2.583802918953434,
+          "relative_displacement": 1.19506567457847
+        }
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio",
+          "err_yaw_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": false
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "8accd99fd8ad1f069b3c28e4ac4a2f03672d148cef0133a49ea1b24281b930dd",
+        "intervention": "3e73a3083612c2e55213526cb67538de72515418cabc1a651042d67482a3b07f",
+        "training_receipt": "99f1fe26be9280bbe7d387e34f487362de7bec156d9146cd478b4e65b346ffb1",
+        "fixed_evaluation": "264fe4c55313cdea5b87b357f9d70d239bec4a74a0151454de5c5204e4dda357"
+      }
+    },
+    "actor_last_layer_zero": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.1752675391323341,
+        "yaw_rate_rmse_radps": 0.24974869972325833
+      },
+      "prediction": "recovered",
+      "prediction_match": false,
+      "checkpoint_sha256": "2a52967e2a07fd901bde074eb49b0806ae52a5ddf63d2702779329a0ac75c3e1",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_combination",
+        "reset_seed": 128304,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true,
+        "keep": 0.0,
+        "fresh": 0.0,
+        "norms": {
+          "before": 1.6716107491307657,
+          "fresh": 1.9976846257913397,
+          "after": 0.0,
+          "relative_displacement": 1.0
+        }
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": true
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "6a081bca2b6172c56a7dd5c89f6148c9eef5023de47ee257f87fcac5dbd1ba15",
+        "intervention": "c05d5b03d0f230741a229c57053bd146ce7b803628203fbbd098b72d10625407",
+        "training_receipt": "bbffad7627571936b810ee1fcd21530fba23b0a5f7cf62a30cf12121a430eacb",
+        "fixed_evaluation": "e81c2331a93ae013b2c97265fca519a4adb045c392223659221a39f9835552c3"
+      }
+    },
+    "actor_last_layer_reset": {
+      "label": "recovered",
+      "metrics": {
+        "fall_rate": 0.005769230891019106,
+        "mean_survival_s": 19.892288818359376,
+        "lin_vel_rmse_mps": 0.1669482457755981,
+        "yaw_rate_rmse_radps": 0.24661731278716037
+      },
+      "prediction": "recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "865a3f8efdb465d298fcc22d0858c1e7f2fbe141b0e8eb3d5d851c7b7ec26eb1",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_reset",
+        "reset_seed": 128304,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "verdict": {
+        "label": "healthy",
+        "failed": [],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": true,
+          "err_yaw_ratio": true
+        }
+      },
+      "tracking_checks_passed": true,
+      "source_artifact_sha256_lf": {
+        "manifest": "0ec155276e7f14e42f9e1bb9a05648f9e9eb0b8293930ce437e037826aff247b",
+        "intervention": "d81fc7fee80f008674b27e6d943c42b927241f73d79ac1330919a5bcfdf07eb3",
+        "training_receipt": "5761c4b3ace7b27f5dd77c9c9cc705eaf894a1ed3b58350391fa7603bb6113e7",
+        "fixed_evaluation": "fa5e1e26ce618fabb459c4543d528fe76a1f5b30a7999fd348d7e70c72a693b3"
+      }
+    },
+    "continuation": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 1.1427413954192827,
+        "yaw_rate_rmse_radps": 0.3370510541520542
+      },
+      "prediction": "not_recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "3b7f2b2a94343f8dec36ef10cff0bf5fb0a30970c16ce0e761512015e44f456e",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "none",
+        "reset_seed": null,
+        "target_modules": [],
+        "target_parameter_count": 0,
+        "optimizer_moments_present_after": null,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio",
+          "err_yaw_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": false
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "1c450a8eb06cb160bd2c8939167b5d0ebadc1e5adf66048ca8360caf1ff6effd",
+        "intervention": "a8ecea8782121755436c8b29b0774f99674a4a005c8ad858574f6894476400c8",
+        "training_receipt": "f3078a4b6aa1476b50825e2c607daaa6adb8249c9a384684f131b2a2277b7665",
+        "fixed_evaluation": "835aaef58f4d55361dae741c1b25dbc46146e63d45e4fcb632a03285db4a1ff2"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "public_cause_isolation_v3_summary_v1",
+  "status": "complete",
+  "measurement_kind": "preregistered_cause_isolation_after_prior_results",
+  "registered_seeds": [
+    8301,
+    8302,
+    8303,
+    8304
+  ],
+  "complete_seeds": [
+    8301,
+    8302,
+    8303,
+    8304
+  ],
+  "bands": {
+    "survival_ratio_min": 0.9,
+    "err_xy_ratio_max": 1.1513,
+    "err_yaw_ratio_max": 1.1719,
+    "fall_frac_max": 0.05
+  },
+  "min_holdout_r2": 0.99,
+  "arm_order": [
+    "fresh_actor_clone",
+    "actor_last_layer_half",
+    "actor_last_layer_sum",
+    "actor_last_layer_zero",
+    "actor_last_layer_reset",
+    "continuation"
+  ],
+  "batches": {
+    "a": {
+      "seed": 8301,
+      "status": "complete"
+    },
+    "b": {
+      "seed": 8302,
+      "status": "complete"
+    },
+    "c": {
+      "seed": 8303,
+      "status": "complete"
+    },
+    "d": {
+      "seed": 8304,
+      "status": "complete"
+    }
+  },
+  "counts": {
+    "fresh_actor_clone": {
+      "recovered": 0,
+      "evaluated": 2,
+      "invalid": 2,
+      "tracking_checks_passed": 0
+    },
+    "actor_last_layer_half": {
+      "recovered": 3,
+      "evaluated": 4,
+      "invalid": 0,
+      "tracking_checks_passed": 3
+    },
+    "actor_last_layer_sum": {
+      "recovered": 0,
+      "evaluated": 4,
+      "invalid": 0,
+      "tracking_checks_passed": 0
+    },
+    "actor_last_layer_zero": {
+      "recovered": 2,
+      "evaluated": 4,
+      "invalid": 0,
+      "tracking_checks_passed": 3
+    },
+    "actor_last_layer_reset": {
+      "recovered": 3,
+      "evaluated": 4,
+      "invalid": 0,
+      "tracking_checks_passed": 3
+    },
+    "continuation": {
+      "recovered": 1,
+      "evaluated": 4,
+      "invalid": 0,
+      "tracking_checks_passed": 1
+    }
+  },
+  "labels_by_seed": {
+    "8301": {
+      "fresh_actor_clone": "invalid_clone",
+      "actor_last_layer_half": "recovered",
+      "actor_last_layer_sum": "not_recovered",
+      "actor_last_layer_zero": "recovered",
+      "actor_last_layer_reset": "recovered",
+      "continuation": "not_recovered"
+    },
+    "8302": {
+      "fresh_actor_clone": "not_recovered",
+      "actor_last_layer_half": "not_recovered",
+      "actor_last_layer_sum": "not_recovered",
+      "actor_last_layer_zero": "not_recovered",
+      "actor_last_layer_reset": "not_recovered",
+      "continuation": "not_recovered"
+    },
+    "8303": {
+      "fresh_actor_clone": "invalid_clone",
+      "actor_last_layer_half": "recovered",
+      "actor_last_layer_sum": "not_recovered",
+      "actor_last_layer_zero": "recovered",
+      "actor_last_layer_reset": "recovered",
+      "continuation": "recovered"
+    },
+    "8304": {
+      "fresh_actor_clone": "not_recovered",
+      "actor_last_layer_half": "recovered",
+      "actor_last_layer_sum": "not_recovered",
+      "actor_last_layer_zero": "not_recovered",
+      "actor_last_layer_reset": "recovered",
+      "continuation": "not_recovered"
+    }
+  },
+  "prediction": {
+    "continuation": "not_recovered",
+    "actor_last_layer_reset": "recovered",
+    "actor_last_layer_zero": "recovered",
+    "actor_last_layer_sum": "not_recovered",
+    "actor_last_layer_half": "recovered",
+    "fresh_actor_clone": "not_recovered"
+  },
+  "prediction_match": {
+    "fresh_actor_clone": {
+      "matched": 2,
+      "compared": 2
+    },
+    "actor_last_layer_half": {
+      "matched": 3,
+      "compared": 4
+    },
+    "actor_last_layer_sum": {
+      "matched": 4,
+      "compared": 4
+    },
+    "actor_last_layer_zero": {
+      "matched": 2,
+      "compared": 4
+    },
+    "actor_last_layer_reset": {
+      "matched": 3,
+      "compared": 4
+    },
+    "continuation": {
+      "matched": 3,
+      "compared": 4
+    }
+  },
+  "interpretation": {
+    "rule": {
+      "minimum_seeds": "완결 seed가 3개 미만이면 회복 수만 적고 아래 문장을 쓰지 않는다",
+      "behavior_side": "옮겨 심기가 유효 seed의 1/4 이하에서 회복하고 actor_last_layer_reset이 3/4 이상에서 회복하면 '가중치를 새로 바꿔도 같은 행동에서 출발하면 회복하지 못했다'고 적는다",
+      "weight_side": "옮겨 심기가 유효 seed의 3/4 이상에서 회복하면 '같은 행동에서 출발해도 가중치를 새로 바꾸면 회복했다'고 적는다",
+      "erase_or_noise": "actor_last_layer_zero만 3/4 이상에서 회복하면 기존 출력 가중치를 지우는 쪽이, actor_last_layer_sum만 3/4 이상에서 회복하면 무작위 성분을 더하는 쪽이 회복과 함께 나타났다고 적는다. 둘 다 3/4 이상이거나 둘 다 1/4 이하면 회복 수만 적는다",
+      "otherwise": "그 밖의 결과는 미확정으로 적는다",
+      "automatic_global_change": false
+    },
+    "applied": true,
+    "side": "behavior_side",
+    "erase_or_noise": "undetermined",
+    "statements": [
+      "가중치를 새로 바꿔도 같은 행동에서 출발하면 회복하지 못했다"
+    ]
+  },
+  "automatic_global_change": false,
+  "claim_limit": "Go2 평지 과제와 보상 좌표계 결함 한 종류, 새 seed 네 개 이하의 확인이다. 회복 규칙의 자동 변경, 다른 결함·로봇으로의 일반화, 계산 절감 또는 모델 우월의 근거가 아니다.",
+  "source_commit_sha": "826c5d22ae0b98de2f64c327caa5a134b39ab466",
+  "protocol_sha256_lf": "c24d9929fb02490198d20cca71a45ec311410882a95fe2a88d547c05dc0f6377",
+  "source_result_sha256_lf": {
+    "a": "e4e67c647e2dace2b995d92ba9d711330aa140e4df6947e9dba11f81b1ef9da5",
+    "b": "c80062178412840284c49fd929b5306639b0d66bc698632e7be764c1ec512824",
+    "c": "a54597432b6a69da0ded2ef7456a8ff6839831f2ae9309597e215fea4276e778",
+    "d": "82d4650dead30b09a9330043edc1b1402be011aa7037797ce926379139629a22"
+  }
+}
