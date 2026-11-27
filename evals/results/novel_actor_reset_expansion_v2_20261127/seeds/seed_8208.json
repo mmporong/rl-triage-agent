@@ -1,0 +1,129 @@
+{
+  "schema": "public_novel_actor_reset_expansion_v2_seed_v1",
+  "seed": 8208,
+  "batch": "v2d",
+  "evaluation": {
+    "protocol": "fixed_eval_v1",
+    "protocol_sha256_lf": "8d24652eeed47f462d78244fceec785164b7695e5b757ae8a4e9bd7947aa8a46",
+    "horizon_s": 20.0,
+    "standstill_lin_vel_rmse_mps": 1.1766968108291043,
+    "walk_fraction": 0.5,
+    "reference_fall_max": 0.05
+  },
+  "source_precondition": {
+    "NONE": {
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.15275935190763787,
+        "yaw_rate_rmse_radps": 0.29251686850430647
+      },
+      "checkpoint_sha256": "b8027c04936f28a0202c303415b9f500cacfd292d1dea2c6ae856524008fb74d",
+      "source_evaluation_sha256_lf": "b59ff6d780559d4825288a2c4e22b61596cb91446f0dd8f1bbb818cc6bde52b4"
+    },
+    "F1": {
+      "metrics": {
+        "fall_rate": 0.0317307710647583,
+        "mean_survival_s": 19.675518798828126,
+        "lin_vel_rmse_mps": 1.183622706093692,
+        "yaw_rate_rmse_radps": 0.5618956286045619
+      },
+      "checkpoint_sha256": "b0204334bfb23c3f949be2e858da0929fdc2bf84ee0d9d61634ca20e95f624df",
+      "source_evaluation_sha256_lf": "1ed73d70a0539bd99e6a958fd6a289f4ab01e1350ac4977f40a17a47b00dc5d7"
+    },
+    "none_walks": true,
+    "f1_label": "unhealthy"
+  },
+  "paired_source_checkpoint_sha256": "b0204334bfb23c3f949be2e858da0929fdc2bf84ee0d9d61634ca20e95f624df",
+  "arms": {
+    "continuation": {
+      "label": "not_recovered",
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio",
+          "err_yaw_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": false
+        }
+      },
+      "metrics": {
+        "fall_rate": 0.004807692486792803,
+        "mean_survival_s": 19.909481201171875,
+        "lin_vel_rmse_mps": 0.753098801596426,
+        "yaw_rate_rmse_radps": 0.35119415696245726
+      },
+      "checkpoint_sha256": "d7a8708a2b2274e63b0a2689b5357f046b6b36e77d4e75aa16d3c0bd38a2f86b",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "none",
+        "reset_seed": null,
+        "target_modules": [],
+        "target_parameter_count": 0,
+        "optimizer_moments_present_after": null,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "source_artifact_sha256_lf": {
+        "manifest": "b0273e9dacd1aaae48ea6e70654ad57630ef262fc66328f1a6ce15b28d395d77",
+        "intervention": "4a916e4d77f00ae2af574e8fa20942953aedc5c337fe5d2b321b3ba710f160e9",
+        "training_receipt": "ae833f2a6c4e72a29cce6ff31155a474b11bc44f03bbd0207c30a82d0a696165",
+        "fixed_evaluation": "d30b50ba5975209e70e41ddc9da307a30db2575fa078e36a01a280aa6fe84520"
+      }
+    },
+    "actor_last_layer_reset": {
+      "label": "recovered",
+      "verdict": {
+        "label": "healthy",
+        "failed": [],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": true,
+          "err_yaw_ratio": true
+        }
+      },
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.1623468842263522,
+        "yaw_rate_rmse_radps": 0.1701957315470869
+      },
+      "checkpoint_sha256": "88a433afe054a1e2b2847ad412a674920219e20c870cd3e4d60a8d3409b9661e",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_reset",
+        "reset_seed": 128208,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "source_artifact_sha256_lf": {
+        "manifest": "f152c5f3a21b7e9174639d1c0c46cfdd4cb6ee02d36f0b7bacd611364e0890b4",
+        "intervention": "9b254e96017de700197ecf7ed59cab2cc9f5aea3f4464e382454535207de9429",
+        "training_receipt": "1d183924409f7795f6566403cf20def99495fdfa0885f4e6e947aa568e57fc40",
+        "fixed_evaluation": "d55b736f3ec088ba57f4d80cb56fb6d33baad73bafcebb303cb5251575b12daa"
+      }
+    }
+  }
+}

@@ -267,6 +267,30 @@ v2에서 seed 2026은 회복하고 seed 2028은 회복하지 않은 혼합 결�
 
 [추론] 200회에서 추종 오차가 낮아진 관찰은 추가 학습 가능성을 검토할 자료다. 이번 seed에서는 actor 재설정 300회를 실행하지 않았으므로, 과거 seed 2063·2064의 300회 2/2 결과와 묶어 예산 차이만이 미회복 원인이라고 판단할 수 없다. 기존 300회 등록 조건부 후보 기록은 유지하고, 전역 회복 규칙과 메커니즘 미확정 상태도 유지한다.
 
+## 새 seed 여덟 개 확대 확인
+
+seed 2063·2064의 2/2 결과를 본 뒤, 같은 짝 비교를 처음 쓰는 F1 seed 여덟 개(8201~8208)로 넓히는 [확대 실험](../bench/protocols/novel_actor_reset_expansion_v2.json)을 사전등록했다. 두 seed씩 네 묶음으로 실행하며 과제·결함·교정·환경 수 4096·학습 300회·고정 행동 평가·판정 대역은 앞 절과 같다. 등록 규칙에 따라 완결된 묶음만 합산하고, 완결되지 않은 묶음은 사유와 함께 제외하며 그 seed를 다시 쓰지 않는다.
+
+완결된 묶음은 seed 8207·8208 하나다. 나머지 세 묶음(seed 8201~8206)은 회복 판정과 무관한 실행 중단으로 완결되지 않아 제외했다.
+
+| seed | arm | 판정 | 선속도 RMSE (m/s) | 회전속도 RMSE (rad/s) | 낙상률 |
+|---|---|---|---:|---:|---:|
+| 8207 | 그대로 이어 학습 | `not_recovered` | 1.172 | 0.396 | 0.000 |
+| 8207 | actor 마지막 층 재설정 | `not_recovered` | 0.152 | 0.230 | 0.000 |
+| 8208 | 그대로 이어 학습 | `not_recovered` | 0.753 | 0.351 | 0.005 |
+| 8208 | actor 마지막 층 재설정 | `recovered` | 0.162 | 0.170 | 0.000 |
+
+[사실] 완결 seed 두 개에서 그대로 이어 학습은 0/2, actor 마지막 층 재설정은 1/2 `recovered`였다. seed 8207의 재설정 arm은 생존·낙상·선속도 검사를 통과했고(선속도 오차 비 1.053, 상한 1.1513), 회전속도 오차 비 1.408이 상한 1.1719를 넘어 `not_recovered`가 됐다. 같은 seed의 정상 학습은 선속도 0.144m/s, 회전속도 0.163rad/s였다. 묶음의 등록 조건(재설정 2/2, 이어 학습 0/2)을 충족하지 않아 판정은 `keep_current_rule`이다. 여덟 seed 기준으로 등록한 예측(재설정 6/8 이상)도 충족하지 못했다.
+
+제외한 묶음 가운데 하나는 중단 전에 평가 세 건이 끝나 있었다. seed 8203은 이어 학습 `not_recovered`·재설정 `recovered`, seed 8204는 이어 학습 `not_recovered`였다. 같은 판정식으로 계산한 값이지만 등록 실행이 완결되지 않았으므로 집계에 넣지 않는다. 묶음별 제외 사유와 이 관측은 [제외 기록](../evals/results/novel_actor_reset_expansion_v2_20261127/excluded_batches.json)에 있다.
+
+[추론] actor 마지막 층 재설정은 선속도 추종을 되돌린 seed가 많지만 모든 seed에서 등록 기준을 통과하지는 않았다. 서로 다른 등록의 결과를 더하면 그대로 이어 학습 0/7, 재설정 4/6이며 이 합은 사후 집계다. 조건부 후보 기록, 전역 회복 규칙, 메커니즘 미확정 상태를 그대로 둔다. [공개 요약](../evals/results/novel_actor_reset_expansion_v2_20261127/summary.json)과 seed별 판정은 아래 명령이 공개 지표만으로 다시 계산한다.
+
+```powershell
+cd "$HOME/rl-triage-agent"
+.\.venv\Scripts\python.exe evals/export_novel_actor_reset_expansion_v2.py verify
+```
+
 ## 액추에이터 곡선 검사
 
 `src/rl_triage/actuator_envelope.py`의 `inspect_actuator_envelope`는 정책 rollout 없이 등록 속도 격자에서 DC motor `_clip_effort`의 양·음 포화 출력을 읽고 설정에서 계산한 토크–속도 곡선과 비교한다. 측정 중 교체한 `_joint_vel`은 `finally`에서 원 객체로 복원한다. 설정·shape·유한성 검증이 실패하면 곡선 이상으로 확정하지 않고 `invalid`를 반환한다.
