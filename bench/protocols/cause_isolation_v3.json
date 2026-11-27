@@ -1,0 +1,267 @@
+{
+  "schema": "cause_isolation_protocol_v3",
+  "registered_on": "2026-11-27",
+  "measurement_kind": "post_result_cause_isolation_on_novel_seeds",
+  "design_disclosure": "기존 F1 결과(그대로 이어 학습 회복 0/5, actor 마지막 층 재설정 3/4, 행동 노이즈 표준편차·optimizer·critic 재설정 각 0/2, 단축 예산 0/2)와 새 seed 확대 v2d 결과(이어 학습 0/2, actor 마지막 층 재설정 1/2), 그 확대 실험의 제외 묶음에서 중단 전에 끝난 집계 밖 관측(seed 8203 이어 학습 not_recovered·재설정 recovered, seed 8204 이어 학습 not_recovered)을 본 뒤 등록한다. seed 8203의 F1 체크포인트에 여섯 개입을 적용한 직후(학습 전)의 고정 평가도 실행 점검에서 보았다. 옮겨 심기 회귀의 굴림 길이·step 수·일치 기준과 출력층 조합 계수는 등록 seed가 아닌 기존 체크포인트에서 정했다. 회귀 설정은 seed 8203의 F1 체크포인트에서 네 후보(굴림 240·480 step, 회귀 4000·12000·24000회)의 holdout 일치도와 학습 전 고정 평가만 견줘, 학습 전 오차 비가 결함 정책과 가장 가까운 것으로 골랐다. 이 비교에서 개입 뒤 학습의 회복 여부는 재지 않았다",
+  "question": "보상 결함을 고친 뒤 이어 학습이 회복하지 못하는 까닭이 actor 가중치 쪽에 있는가, 정책이 내는 행동 쪽에 있는가. 출력층에서 기존 가중치를 지우는 것과 무작위 성분을 더하는 것 가운데 무엇이 회복과 함께 나타나는가",
+  "batches": {
+    "a": {
+      "seed": 8301,
+      "tag": "cause_isolation_v3a_20261127"
+    },
+    "b": {
+      "seed": 8302,
+      "tag": "cause_isolation_v3b_20261127"
+    },
+    "c": {
+      "seed": 8303,
+      "tag": "cause_isolation_v3c_20261127"
+    },
+    "d": {
+      "seed": 8304,
+      "tag": "cause_isolation_v3d_20261127"
+    }
+  },
+  "execution_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "task": "Isaac-Velocity-Flat-Unitree-Go2-v0",
+  "fault": "F1",
+  "correction": "restore_body_frame_reward",
+  "num_envs": 4096,
+  "max_iterations": 300,
+  "num_steps_per_env": 24,
+  "source_final_iteration": 299,
+  "continuation_final_iteration": 598,
+  "action_scale": 0.25,
+  "arms": [
+    "fresh_actor_clone",
+    "actor_last_layer_half",
+    "actor_last_layer_sum",
+    "actor_last_layer_zero",
+    "actor_last_layer_reset",
+    "continuation"
+  ],
+  "paired_source": "seed마다 같은 F1 model_299 checkpoint SHA에서 여섯 arm을 시작한다. 고친 보상·환경 수·학습 300회는 모든 arm이 같다",
+  "preconditions": [
+    "동일 seed NONE source가 healthy이고 walks=true",
+    "동일 seed F1 source가 NONE 대비 unhealthy"
+  ],
+  "intervention_contract": {
+    "continuation": "개입 없음. 새 seed 확대 v2의 continuation과 같은 계약",
+    "actor_last_layer_reset": "actor 마지막 Linear만 재초기화하고 그 파라미터 Adam 상태만 제거한다. 새 seed 확대 v2와 같은 계약",
+    "actor_last_layer_zero": "actor 마지막 Linear의 가중치와 편향을 0으로 두고 그 파라미터 Adam 상태만 제거한다. 기존 값을 지우되 무작위 성분은 넣지 않는다",
+    "actor_last_layer_sum": "actor 마지막 Linear에 actor_last_layer_reset과 같은 재설정 seed의 새 초기값을 더하고 그 파라미터 Adam 상태만 제거한다. 기존 값을 남긴 채 무작위 성분만 넣는다",
+    "actor_last_layer_half": "actor 마지막 Linear를 기존 값 절반과 같은 새 초기값 절반의 합으로 바꾸고 그 파라미터 Adam 상태만 제거한다",
+    "fresh_actor_clone": "불러온 정책이 확률적 행동으로 환경을 굴린 관측에서, 새로 초기화한 actor 전 층이 불러온 정책의 평균 행동을 내도록 회귀한다. actor 파라미터 Adam 상태만 제거한다. 가중치는 새것이고 행동은 기존과 같게 만드는 조건이다",
+    "all": "critic과 policy std는 모든 arm에서 유지한다"
+  },
+  "combination_coefficients": {
+    "actor_last_layer_half": [
+      0.5,
+      0.5
+    ],
+    "actor_last_layer_sum": [
+      1.0,
+      1.0
+    ],
+    "actor_last_layer_zero": [
+      0.0,
+      0.0
+    ]
+  },
+  "clone": {
+    "rollout_steps": 480,
+    "fit_steps": 12000,
+    "batch_size": 8192,
+    "learning_rate": 0.001,
+    "lr_drop_steps": [
+      8000,
+      11000
+    ],
+    "lr_drop_factor": 0.3,
+    "holdout_fraction": 0.1
+  },
+  "clone_disclosure": "옮겨 심기 arm만 학습 전에 환경을 480 step 더 굴린다. 이 step은 학습 예산 7200 step에 넣지 않는다",
+  "clone_validity": {
+    "min_holdout_r2": 0.99,
+    "step0_rule": "회귀 직후 정책(학습 전)의 고정 평가가 F1 source 대비 healthy이고 NONE source 대비 unhealthy여야 한다. 판정 대역은 회복 판정과 같다",
+    "invalid": "두 조건 가운데 하나라도 어긋나면 그 seed의 옮겨 심기 판정은 invalid_clone으로 적고 회복 수에 넣지 않는다"
+  },
+  "prediction": {
+    "continuation": "not_recovered",
+    "actor_last_layer_reset": "recovered",
+    "actor_last_layer_zero": "recovered",
+    "actor_last_layer_sum": "not_recovered",
+    "actor_last_layer_half": "recovered",
+    "fresh_actor_clone": "not_recovered"
+  },
+  "pooled_reporting": {
+    "rule": "result.json이 complete인 묶음의 seed를 모두 합쳐 arm별 회복 수와 평가 수를 보고한다. 완결되지 않은 묶음은 사유와 함께 제외로 적고 그 seed를 다시 쓰지 않는다. 묶음이나 seed를 결과를 보고 고르지 않는다",
+    "also_report": [
+      "seed별 선속도·회전속도 RMSE와 낙상률",
+      "같은 seed NONE source의 고정 평가",
+      "옮겨 심기의 회귀 일치도와 시작 시점 평가",
+      "arm별 등록 예측 일치 여부"
+    ],
+    "controls": "continuation과 actor_last_layer_reset은 새 seed 확대 v2와 계약이 같으므로 그 결과와 합쳐 seed 수를 함께 적을 수 있다",
+    "secondary": "arm별로 생존·낙상·선속도 세 검사를 모두 통과한 seed 수를 회복 수 옆에 함께 적는다. 회전속도 대역 하나로 not_recovered가 된 seed를 구분해 읽기 위한 보조 수치이며 주 판정과 interpretation 규칙은 바꾸지 않는다. 새 seed 확대 v2d에서 한 seed의 출력층 재설정이 회전속도 대역만 넘어 not_recovered가 된 것을 본 뒤 넣었다"
+  },
+  "interpretation": {
+    "minimum_seeds": "완결 seed가 3개 미만이면 회복 수만 적고 아래 문장을 쓰지 않는다",
+    "behavior_side": "옮겨 심기가 유효 seed의 1/4 이하에서 회복하고 actor_last_layer_reset이 3/4 이상에서 회복하면 '가중치를 새로 바꿔도 같은 행동에서 출발하면 회복하지 못했다'고 적는다",
+    "weight_side": "옮겨 심기가 유효 seed의 3/4 이상에서 회복하면 '같은 행동에서 출발해도 가중치를 새로 바꾸면 회복했다'고 적는다",
+    "erase_or_noise": "actor_last_layer_zero만 3/4 이상에서 회복하면 기존 출력 가중치를 지우는 쪽이, actor_last_layer_sum만 3/4 이상에서 회복하면 무작위 성분을 더하는 쪽이 회복과 함께 나타났다고 적는다. 둘 다 3/4 이상이거나 둘 다 1/4 이하면 회복 수만 적는다",
+    "otherwise": "그 밖의 결과는 미확정으로 적는다",
+    "automatic_global_change": false
+  },
+  "source_selection_rule": "fresh guard를 통과한 등록 seed의 등록 이름과 checkpoint model_299를 결과와 무관하게 사용한다",
+  "result_wording": {
+    "complete": "새 seed 한 개의 원인 분리 확인이다. 묶음 전체 집계와 해석은 등록한 pooled_reporting·interpretation 규칙을 따른다.",
+    "invalid": "source·개입·평가·출처 계약이 불완전해 판정하지 않는다."
+  },
+  "semantic_retries": 0,
+  "model_calls": 0,
+  "gpu_admission_profile": "kroc_desktop_shared_v1",
+  "gpu_admission_extra_display_process_names": [
+    "applicationframehost.exe",
+    "chxsmartscreen.exe",
+    "claude.exe",
+    "cursor.exe",
+    "msedge.exe",
+    "systemsettings.exe"
+  ],
+  "gpu_admission_wait": {
+    "poll_s": 30,
+    "limit_s": 14400,
+    "rule": "단계를 시작하기 전에 GPU가 사용 중이면 실패로 끝내지 않고 한도까지 기다린 뒤 다시 검사한다. 기다린 횟수와 사유는 단계 폴더에 남긴다. 시작한 단계의 결과를 버리고 다시 실행하지 않는다"
+  },
+  "train_watchdog_s": 2700,
+  "eval_watchdog_s": 600,
+  "isaaclab_commit": "90b79bb2d44feb8d833f260f2bf37da3487180ba",
+  "rsl_rl_version": "2.3.3",
+  "limits": [
+    "Go2 평지 과제와 보상 좌표계 결함 한 종류, 새 seed 네 개의 확인이다",
+    "다른 결함·다른 로봇으로의 일반화, 계산 절감, LLM 우월을 주장하지 않는다",
+    "옮겨 심기는 굴린 관측 분포에서의 평균 행동 일치이며 모든 상태에서의 함수 일치를 뜻하지 않는다"
+  ],
+  "source_files": {
+    "bench/cause_isolation_interventions.py": "d4eb384387f2d611052b7f7d543eb2f547ccc8f86aa490f4c792db2cae8b7471",
+    "bench/correction_adapter.py": "71224801d07a136c999770a6296e017165579377ee96ab98fa36fc70aa11aaa8",
+    "bench/hidden_faults.py": "43ae485e8fcdbdbbad208bc8d6d80a308c6ec9e39c7327cd05cafc736a956346",
+    "bench/record_evidence_media.py": "0f073c4f6398afc5e6daa36bf33087fb45055d08d5fff5275edc708a4526ab60",
+    "bench/recovery_reset_interventions.py": "97d4b62a804ae29b62b339575e0a99fbd37f225fcc61c79c8842fad5a1559705",
+    "bench/run_runtime_readback_smoke.py": "0992d3c7ddbcabedae350d630cdb25ff7658ac1f371d829c4fa4d47b55cf5d36",
+    "bench/runtime_readback_smoke.py": "60a2b37b10520b0296b3aeb42b007e782fe8f512a759294338d15590ceb8869e",
+    "bench/train_cause_isolation_v3.py": "0cc7f905bedea3d1f7fb56362c34bf986e861bce7bd50e34ad55b803187bbb55",
+    "bench/train_with_correction.py": "f93cc2a81bc8903b4b9ba3df61d7865d6bef9917a6f8dab207f38d147aa9d13b",
+    "bench/train_with_fault.py": "e4b3b698cc2b8823e50feec9aa22f8c07afe3b49cfe7750ae23cf5313554543c",
+    "bench/train_with_recovery_mode.py": "a9629ffbd34f4e344ecec84d4d42f3a08c575ad82250af8bf74d7282e667f29d",
+    "evals/cause_isolation_v3.py": "f0b31857d459b9e070c3ac550709e9ef127310a0e8fce350ba9b9df220fe77c1",
+    "evals/fixed_eval.py": "020a6ce8d81ceb06e594f168c99834e5894267e8bb72eeb430f342342bf2b998",
+    "evals/preregistered_seed_guard.py": "e52ec2eceb4ab78b148e85a0e48f4b4e38eedbe8b803d83b37d1bb2ba975bcd2",
+    "evals/run_recovery_reset_v2.py": "f8b1b288e0800f482df9b84f2347414231a160db392137ad30765ee0d6249eb8",
+    "evals/run_training_correction.py": "5473f030f357c7cec06861c1e33c8147d3960021f959956666531c9241da0bd1",
+    "evals/run_training_correction_v4.py": "2cfbe60120e904062f73697e62e6128216a92110192a2ed4667adf1d7ab8f98b",
+    "src/rl_triage/grounded_recovery.py": "791ca1d7e19a20f40b967eeeb9b73c11e798c1119a33f0ab1f27bc1844d6fd36",
+    "src/rl_triage/recovery.py": "9c6b10db10a20616004e4a4df77211070d3f81b5fc1967a589749f7edca0849e"
+  },
+  "sdk_sources": {
+    "scripts/reinforcement_learning/rsl_rl/cli_args.py": "9b21e1106599d91a9881a79b0564518afc6e45ac6f7fb8b957b16bba12310cb1",
+    "scripts/reinforcement_learning/rsl_rl/train.py": "b89c32e46c1d24797db7ef02e0b9d66aaf1b191fa287cbf12a7e98c406351545",
+    "source/isaaclab/isaaclab/actuators/actuator_cfg.py": "a83599520494f7066c3729d279585654ca72d9eaac12d6cac2536f07147d8b1f",
+    "source/isaaclab/isaaclab/actuators/actuator_pd.py": "3cc59c456c4ed6e12581a7e5dfe37e007cd7f6128150d6f1aff3f074198cf012",
+    "source/isaaclab/isaaclab/app/app_launcher.py": "5424f2b4a7b1d967fe51017dfc5d47c2ec8ff09ddd190e184fead6d51fdd0502",
+    "source/isaaclab/isaaclab/assets/articulation/articulation_data.py": "662394fea5fb5a93b333937cad71d59ad74563d6d4fee823057cb5ebb7a6bf52",
+    "source/isaaclab/isaaclab/envs/manager_based_env.py": "6ac4ec08175d2df87b489867b99239b02d106863384f73a7610fb4015ceda0d6",
+    "source/isaaclab/isaaclab/envs/manager_based_rl_env.py": "b13e9106b98666b33637841f100589731aa4e24ce3ca133ff99dddb43f11b1f2",
+    "source/isaaclab/isaaclab/envs/mdp/rewards.py": "884a24a4470a9e7432de99341f905c932f8a7a58f02d5eb89f703b1288db2a76",
+    "source/isaaclab/isaaclab/envs/mdp/terminations.py": "a44d87d638ef01f9bc606cda6ae6c64be68e91903bfde784f1a49f4ebf7c2762",
+    "source/isaaclab/isaaclab/managers/reward_manager.py": "5d41d6a376cfb456849d861c3232694ea5662cc38970e2e2c7e5152f156d88d7",
+    "source/isaaclab/isaaclab/managers/termination_manager.py": "ea239d8fd57e87010b74b358a91b1ae8b2487e5edc621da01468456ea92fa71f",
+    "source/isaaclab/isaaclab/sensors/contact_sensor/contact_sensor.py": "926158c959e5aa65651ead836965637be45517d8538cadc3a93067d76ebb6990",
+    "source/isaaclab/isaaclab/sensors/contact_sensor/contact_sensor_data.py": "c02606ab91acd0eeb29cd76bdb58e7cba217c62e18d55e4cfdecefd83aba15bc",
+    "source/isaaclab/isaaclab/utils/dict.py": "68a424ae35f84fcf5157e2d0402ad95ec1475e13095ff8cbf39432673f9eda1c",
+    "source/isaaclab/isaaclab/utils/io/yaml.py": "cdd6a95aa348b6ab3af7cf07d071c5829c2ae1de8147d49ec5bc23fcd155de71",
+    "source/isaaclab_assets/isaaclab_assets/robots/unitree.py": "d755f6806e5f559bc151d9160d482a97734596af74b0d3455f352cf275d214c2",
+    "source/isaaclab_rl/isaaclab_rl/rsl_rl/vecenv_wrapper.py": "fcc844cf95bd3145713476b41fcd0a33b87967c2f409016196b7bcb2ecc4475b",
+    "source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/go2/__init__.py": "8b37eb407af8629f350bba43d17746f4536b6d67449935556af26314619b1162",
+    "source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/go2/agents/rsl_rl_ppo_cfg.py": "9c6be6e159252eee986fb136c20c88dc3782d2d93c0057dfceb5a3f6beafa290",
+    "source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/go2/flat_env_cfg.py": "59d95358724d0a4a58f9aa49d887b84d12d37d7ba5f781d615d6468ac37f243e",
+    "source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/config/go2/rough_env_cfg.py": "cde621c94a6076734adbbc3e7e45dedbcd1812be0343a4bbad901ed0c0bf16a0",
+    "source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity/velocity_env_cfg.py": "962c09406c4347b0488020ac0e1d8800740c5bbc3035f4d14af9aeaeb2441b58"
+  },
+  "rsl_sources": {
+    "__init__.py": "eca880a726873a075dc37aba1c4da3bfa8f7a19df45ed963964e864b48c6bfcc",
+    "algorithms/__init__.py": "82800dabead2a8e8fbc22162d34358cbafefefa81e620bbe1fbfea4b034e1205",
+    "algorithms/distillation.py": "9aedcf086771d1bd1e7eebcc53637e7f1cb2e97b2b2f497aa087090a8fa984aa",
+    "algorithms/ppo.py": "efc1acf07745562d610c17ed28297e188c68101f3c38c68a0b029f68f5467cdc",
+    "env/__init__.py": "8b187dca6d7ca5f9f4ab6a8c30218ca7bd6d3f952706526cad4ae156d1541870",
+    "env/vec_env.py": "4cea1f22d498d76d00ef34facbf0abec256ce4266f679fb9dd185641bdca778b",
+    "modules/__init__.py": "9cdaae9b6823ca0019dcb317f3ab136d588d79259db00ebf437598625dfc20df",
+    "modules/actor_critic.py": "51ce8c6504a7434f86e5188ccb11e9fc981e46f764c00e32be3e8febe7112ae2",
+    "modules/actor_critic_recurrent.py": "965a3f1db386fb58fe277761a4db8cda967c4a51ad5735e2bc5dccf10a49d710",
+    "modules/normalizer.py": "f52677617f729c21c7440fd52d69b7e570313836a9deb21519425b806043a311",
+    "modules/rnd.py": "957fd599dd19c579e1c83f37d253d0ff45d789f5965ed4d3b3b4c235ec00386c",
+    "modules/student_teacher.py": "f44d6cbd5ddc18f109b6a914e0c6dd80107f6b71bffef60d26cf695c7ee60d04",
+    "modules/student_teacher_recurrent.py": "6342ebeb80768d97a6bc8bd4792fd96f947b5d58c0cbab59b71cb8b735520e34",
+    "networks/__init__.py": "57d38865f66dcff63a419f962de32ef07919fdfc40ccad96ee4713e7bdaa87b8",
+    "networks/memory.py": "dada928b14ebd32a1f47c9185f2b94e2ff799faa698ca519f0d78ec92531cebe",
+    "runners/__init__.py": "661b14b7160ee0d7f30c234e9885875ac5d5686897c5bc22bdec875189d27075",
+    "runners/on_policy_runner.py": "5ae9e87aabd62ecc9cf1ffdced0866875e0613f396af69877daaf517f7d2e33d",
+    "storage/__init__.py": "599a712105321c64423e65777d709ace050ef46d5f98b8791d697b9c4e55106e",
+    "storage/rollout_storage.py": "456450bbba03f9f5818f9ec43d2f3bd5d14d2d27f4bf2308838dd580f32ffcf0",
+    "utils/__init__.py": "2e407f50cb40043ab4b9690c10465a59ed4bbba714ff18670ac0aca8552a39b6",
+    "utils/neptune_utils.py": "1a30b7fe45ce1ba9be52c07d050678a23fe57e61ae25465af4159c93af195d40",
+    "utils/utils.py": "db99cd0877488809d73332f05670e9c72da9bd0292aa554121c503e61544588e",
+    "utils/wandb_utils.py": "875443f672af864930aee511c4dfd8b362b0b066c9cd54bd57b0513dd10336b2"
+  },
+  "correction_source_contract": {
+    "runtime": {
+      "cache_tag": "cpython-310",
+      "implementation": "CPython",
+      "version": [
+        3,
+        10,
+        15
+      ]
+    },
+    "schema": "correction_source_contract_v1",
+    "targets": {
+      "restore_body_frame_reward": {
+        "clean_fingerprint": "66e3430d460e2178d16168fa1a6075f74b5fa1b54d23462d75beec0de04425ae",
+        "mode": "code",
+        "module": "isaaclab.envs.mdp.rewards",
+        "qualname": "track_lin_vel_xy_exp",
+        "source": "source/isaaclab/isaaclab/envs/mdp/rewards.py",
+        "source_sha256": "884a24a4470a9e7432de99341f905c932f8a7a58f02d5eb89f703b1288db2a76"
+      },
+      "restore_configured_timeout": {
+        "clean_fingerprint": "c59f0aa40f3a4c460d9f146d17db4a56fcf9a4783ee39dd237d3ce7ea8cb6b7d",
+        "mode": "code",
+        "module": "isaaclab.envs.mdp.terminations",
+        "qualname": "time_out",
+        "source": "source/isaaclab/isaaclab/envs/mdp/terminations.py",
+        "source_sha256": "a44d87d638ef01f9bc606cda6ae6c64be68e91903bfde784f1a49f4ebf7c2762"
+      },
+      "restore_motor_torque_speed": {
+        "clean_fingerprint": "bf37f452239be21ec97ee61654f416abcafeb995c2e60fa509156f6d0e26aad3",
+        "mode": "attribute",
+        "module": "isaaclab.actuators.actuator_pd",
+        "qualname": "DCMotor._clip_effort",
+        "source": "source/isaaclab/isaaclab/actuators/actuator_pd.py",
+        "source_sha256": "3cc59c456c4ed6e12581a7e5dfe37e007cd7f6128150d6f1aff3f074198cf012"
+      }
+    }
+  },
+  "fixed_eval_sha256_lf": "8d24652eeed47f462d78244fceec785164b7695e5b757ae8a4e9bd7947aa8a46",
+  "bands": {
+    "survival_ratio_min": 0.9,
+    "err_xy_ratio_max": 1.1513,
+    "err_yaw_ratio_max": 1.1719,
+    "fall_frac_max": 0.05
+  }
+}
