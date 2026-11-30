@@ -59,9 +59,20 @@ def test_registers_eight_single_seed_batches_and_three_arms():
 
 def test_shares_training_evaluation_and_intervention_contract_with_v3():
     previous = _load(ROOT / "evals/cause_isolation_v3.py", "cause_isolation_v3_for_v4_test")
-    shared = SHARED_WITH_V2 + ("clone", "clone_disclosure", "gpu_admission_wait", "source_selection_rule",
-                               "result_wording", "measurement_kind")
+    admission = ("gpu_admission_profile", "gpu_admission_extra_display_process_names")
+    shared = tuple(key for key in SHARED_WITH_V2 if key not in admission) + (
+        "clone", "clone_disclosure", "gpu_admission_wait", "source_selection_rule", "result_wording",
+        "measurement_kind")
     assert {key: H.FIXED[key] for key in shared} == {key: previous.FIXED[key] for key in shared}
+    # 입장 규칙은 허용 화면 앱 셋만 늘렸다. 메모리 여유와 엔진 조건은 v3와 같다.
+    ours, theirs = H.GPU.GPU_ADMISSION_PROFILES[H.GPU_PROFILE], H.GPU.GPU_ADMISSION_PROFILES[previous.GPU_PROFILE]
+    assert H.GPU_PROFILE == "kroc_desktop_shared_v2" != previous.GPU_PROFILE
+    assert set(ours["allowed_display_process_names"]) - set(theirs["allowed_display_process_names"]) == {
+        "snippingtool.exe", "copilotapp.exe", "copilotapphost.exe"}
+    assert set(theirs["allowed_display_process_names"]) < set(ours["allowed_display_process_names"])
+    assert {key: value for key, value in ours.items() if key not in ("policy", "allowed_display_process_names")} == {
+        key: value for key, value in theirs.items() if key not in ("policy", "allowed_display_process_names")}
+    assert H.FIXED["registration_amendments"][0]["before_any_execution"] is True
     assert H.CLONE == previous.CLONE and H.STEP0_FILE == previous.STEP0_FILE
     assert H.TRACKING_CHECKS == previous.TRACKING_CHECKS
     assert H.reset_seed(SEED) - SEED == previous.reset_seed(8301) - 8301

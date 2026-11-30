@@ -60,10 +60,12 @@ TASK = C.TASK
 NUM_ENVS, MAX_ITERATIONS, NUM_STEPS = 4096, 300, 24
 ACTION_SCALE = 0.25
 FINAL_SOURCE, FINAL_CONTINUATION = 299, 598
-# 입장 규칙의 허용 프로세스 조건은 새 seed 확대 v2와 같다. 사용 중일 때의 처리만 다르다(_admit).
+# 허용 화면 앱은 새 seed 확대 v2·원인 분리 v3의 목록에 창 없이 상주하는 Windows 앱 셋
+# (snippingtool, copilotapp, copilotapphost)을 더한 것이다. 사용 중일 때의 처리(_admit)는 v3와 같다.
 GPU_EXTRA_DISPLAY_NAMES = ("applicationframehost.exe", "chxsmartscreen.exe", "claude.exe",
-                           "cursor.exe", "msedge.exe", "systemsettings.exe")
-GPU_PROFILE = "kroc_desktop_shared_v1"
+                           "copilotapp.exe", "copilotapphost.exe", "cursor.exe", "msedge.exe",
+                           "snippingtool.exe", "systemsettings.exe")
+GPU_PROFILE = "kroc_desktop_shared_v2"
 GPU.GPU_ADMISSION_PROFILES.setdefault(GPU_PROFILE, {
     **GPU.BASE_COM_RESET_GPU_ADMISSION, "policy": GPU_PROFILE,
     "allowed_display_process_names": sorted(
@@ -90,6 +92,10 @@ FIXED = {
     "registered_on": "2026-12-01",
     "measurement_kind": "post_result_cause_isolation_on_novel_seeds",
     "design_disclosure": "기존 F1 결과(그대로 이어 학습 회복 0/5, actor 마지막 층 재설정 3/4, 행동 노이즈 표준편차·optimizer·critic 재설정 각 0/2, 단축 예산 0/2), 새 seed 확대 v2d 결과(이어 학습 0/2, 재설정 1/2), 원인 분리 v3 결과(이어 학습 1/4, 재설정 3/4, 출력층 0은 2/4·합 0/4·절반 3/4, 옮겨 심기는 유효 seed 2개 가운데 0개 회복·2개 무효)를 본 뒤 등록한다. v3에서 무효가 된 두 seed(8301, 8303)는 회귀 일치 기준을 넘었고 회귀 직후 낙상률(76/1040, 154/1040)이 절대값 대역 0.05를 넘었다. 같은 seed의 F1 source 낙상률은 26/1040과 219/1040이었다. 유효 기준의 낙상 검사를 F1 source와의 차로 바꾼 것은 이 관측을 본 뒤의 결정이다. 새 기준을 v3의 네 seed에 적용하면 네 개 모두 유효가 되고(차 +50/1040, 0, -65/1040, 0) 네 개 모두 회복 판정은 not_recovered다. 이 네 seed는 이 등록의 해석 문장에 쓰지 않는다. 옮겨 심기 구현과 회귀 설정, 재설정 seed 식, 학습·평가 계약, 판정 대역, 해석 문장과 1/4·3/4 기준은 v3에서 바꾸지 않았다. arm은 v3의 여섯 개에서 출력층 조합 세 개를 빼 세 개만 남겼다",
+    "registration_amendments": [{
+        "date": "2026-12-01", "before_any_execution": True, "first_registration_commit": "9cbc0ff",
+        "change": "첫 등록 커밋 뒤, 어떤 묶음도 실행하기 전에 GPU 입장 규칙의 허용 화면 앱에 snippingtool.exe·copilotapp.exe·copilotapphost.exe를 더하고 규칙 이름을 kroc_desktop_shared_v2로 바꿨다. 세 프로세스는 창 없이 상주하면서 GPU 프로세스 목록에 남아, 첫 등록의 규칙으로는 입장 검사가 계속 사용 중으로 판정했다. seed·arm·옮겨 심기 유효 기준·해석 규칙·학습과 평가 계약·메모리 여유 기준은 바꾸지 않았다",
+    }],
     "question": "보상 결함을 고친 뒤 이어 학습이 회복하지 못하는 까닭이 actor 가중치 쪽에 있는가, 정책이 내는 행동 쪽에 있는가. 원인 분리 v3가 유효 seed 두 개로 낸 답을 새 seed 여덟 개에서 다시 잰다",
     "batches": {key: {"seed": seed, "tag": tag} for (key, seed), tag in zip(BATCHES.items(), TAGS)},
     "execution_order": list(BATCHES),
