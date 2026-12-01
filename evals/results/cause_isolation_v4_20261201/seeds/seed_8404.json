@@ -1,0 +1,246 @@
+{
+  "schema": "public_cause_isolation_v4_seed_v1",
+  "seed": 8404,
+  "batch": "d",
+  "evaluation": {
+    "protocol": "fixed_eval_v1",
+    "protocol_sha256_lf": "8d24652eeed47f462d78244fceec785164b7695e5b757ae8a4e9bd7947aa8a46",
+    "horizon_s": 20.0,
+    "standstill_lin_vel_rmse_mps": 1.1766968108291043,
+    "walk_fraction": 0.5,
+    "reference_fall_max": 0.05
+  },
+  "source_precondition": {
+    "NONE": {
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.1444100632241469,
+        "yaw_rate_rmse_radps": 0.29055859053097255
+      },
+      "checkpoint_sha256": "1e71b6977a18fa872d57b9c8a100d29a798be8f156ea70ac84d03b45a17f6ace",
+      "source_evaluation_sha256_lf": "173e6a02344e6d18d180c89b3843f27757bbca3109cb467614e3c55783327c6c"
+    },
+    "F1": {
+      "metrics": {
+        "fall_rate": 0.001923076924867928,
+        "mean_survival_s": 19.9875390625,
+        "lin_vel_rmse_mps": 1.1765505279701944,
+        "yaw_rate_rmse_radps": 0.795406784134772
+      },
+      "checkpoint_sha256": "8b24b84ccfc4b1d6469d129109bbd0fcf3ceef24756c13fc2f1061bddbf8c832",
+      "source_evaluation_sha256_lf": "f3d02934434e93e6c5108643c03aaf94074480ff53a5c1099f09140ea6d1f804"
+    },
+    "none_walks": true,
+    "f1_label": "unhealthy"
+  },
+  "paired_source_checkpoint_sha256": "8b24b84ccfc4b1d6469d129109bbd0fcf3ceef24756c13fc2f1061bddbf8c832",
+  "arms": {
+    "fresh_actor_clone": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.018269231542944908,
+        "mean_survival_s": 19.653653564453126,
+        "lin_vel_rmse_mps": 0.6290131235239479,
+        "yaw_rate_rmse_radps": 0.25468096285896524
+      },
+      "prediction": "not_recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "1e179282721f496f5328af256a4b9bb2cf42c2fa36ae892a37cdc6b6400b5333",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "fresh_actor_clone",
+        "reset_seed": 148404,
+        "target_modules": [
+          "actor.0",
+          "actor.2",
+          "actor.4",
+          "actor.6"
+        ],
+        "target_parameter_count": 8,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true,
+        "config": {
+          "rollout_steps": 480,
+          "fit_steps": 12000,
+          "batch_size": 8192,
+          "learning_rate": 0.001,
+          "lr_drop_steps": [
+            8000,
+            11000
+          ],
+          "lr_drop_factor": 0.3,
+          "holdout_fraction": 0.1
+        },
+        "rollout": {
+          "steps": 480,
+          "num_envs": 4096,
+          "samples": 1966080,
+          "observation_dim": 48,
+          "action_dim": 12
+        },
+        "fit": {
+          "train_samples": 1769472,
+          "holdout_samples": 196608,
+          "final_train_loss": 0.0010099330684170127,
+          "holdout_r2": 0.9982648068129483,
+          "holdout_relative_error": 0.023777512924189316
+        }
+      },
+      "clone_validity": {
+        "valid": true,
+        "fit_gate": true,
+        "behavior_gate": true,
+        "fall_frac_difference": -0.001923076924867928,
+        "step0_against_fault_source": "healthy",
+        "step0_against_none_source": "unhealthy",
+        "sensitivity": {
+          "absolute_fall": {
+            "valid": true,
+            "step0_against_fault_source": "healthy"
+          },
+          "two_sided_fall": {
+            "valid": true
+          }
+        },
+        "fit": {
+          "train_samples": 1769472,
+          "holdout_samples": 196608,
+          "final_train_loss": 0.0010099330684170127,
+          "holdout_r2": 0.9982648068129483,
+          "holdout_relative_error": 0.023777512924189316
+        },
+        "step0_metrics": {
+          "fall_rate": 0.0,
+          "mean_survival_s": 20.0,
+          "lin_vel_rmse_mps": 1.1776715162213183,
+          "yaw_rate_rmse_radps": 0.8062661620301832
+        },
+        "step0_checkpoint_sha256": "eee080e3237e0397753157689d14f0f467df0af937cdbc249fad6a2064133b4b",
+        "final_label": "not_recovered"
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": true
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "41958aece1add064c91731de6f23cba45cf7338808809d0226e1a09edfa8b393",
+        "intervention": "d11d0d20ae843f54e83dae0bdd2be8f88b31d583e0595b1deaa7cdc01ebcaa3d",
+        "training_receipt": "3c482a011680c13481b72b5f7264cf2df24deac62053d481a71e86c0140aa737",
+        "fixed_evaluation": "07bb8a4edbdf87c65f75663fff76925f8fee444c4a8aa7b13a31da331bfdfd5d",
+        "step0_evaluation": "ffb177807c0092ab785e563e77c25741506bc8a7e027f923ad39428c09fa01b6"
+      }
+    },
+    "actor_last_layer_reset": {
+      "label": "recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.1659161774716557,
+        "yaw_rate_rmse_radps": 0.23287990861491387
+      },
+      "prediction": "recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "3d3ce2a71a1b1c2e5ce24e2431b7c218207f25ad4e555b1b5cd6414e0e4c73c3",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "actor_last_layer_reset",
+        "reset_seed": 128404,
+        "target_modules": [
+          "actor.6"
+        ],
+        "target_parameter_count": 2,
+        "optimizer_moments_present_after": false,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "verdict": {
+        "label": "healthy",
+        "failed": [],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": true,
+          "err_yaw_ratio": true
+        }
+      },
+      "tracking_checks_passed": true,
+      "source_artifact_sha256_lf": {
+        "manifest": "b47fd205dcccc79bcb582c5ffadc25fce1e8db9a57048c8cd7d7a5ca293ab1fe",
+        "intervention": "c44a08769c9b4a7c6babf1237424a7792e37aa29baf5ddc2e9c0d4492747cd65",
+        "training_receipt": "cb516cf884a27e601abfceeac0862e98dd9077322d6d735f19774a176119184c",
+        "fixed_evaluation": "dbf35770a41f173cb242e28dd726a79e8d37785571488d8f7b5262040564c4c9"
+      }
+    },
+    "continuation": {
+      "label": "not_recovered",
+      "metrics": {
+        "fall_rate": 0.0,
+        "mean_survival_s": 20.0,
+        "lin_vel_rmse_mps": 0.6378357339801703,
+        "yaw_rate_rmse_radps": 0.43789375841719425
+      },
+      "prediction": "not_recovered",
+      "prediction_match": true,
+      "checkpoint_sha256": "32e0f4bdc8aa9e8d632af8e915fd0689240549c15913ca43a801634059e61d43",
+      "budget": {
+        "training_updates": 300,
+        "num_envs": 4096,
+        "control_steps": 7200,
+        "aggregate_env_steps": 29491200
+      },
+      "intervention": {
+        "name": "none",
+        "reset_seed": null,
+        "target_modules": [],
+        "target_parameter_count": 0,
+        "optimizer_moments_present_after": null,
+        "critic_preserved": true,
+        "policy_std_preserved": true
+      },
+      "verdict": {
+        "label": "unhealthy",
+        "failed": [
+          "err_xy_ratio",
+          "err_yaw_ratio"
+        ],
+        "short_horizon": false,
+        "checks": {
+          "survival_ratio": true,
+          "fall_frac": true,
+          "err_xy_ratio": false,
+          "err_yaw_ratio": false
+        }
+      },
+      "tracking_checks_passed": false,
+      "source_artifact_sha256_lf": {
+        "manifest": "a2b19f92b008f9607a224cfc252385e5975b09686a3509b21d67fb114b7680eb",
+        "intervention": "d02aa0be5cc41061ec493bfe1f85e1d4a46de73a042bb79845db3048a22049d5",
+        "training_receipt": "ed0ee920dde78c232a91bf05ba7a3416f7ea0b7182a9aa1e21bc90ac1c09a0dc",
+        "fixed_evaluation": "819f21872a43413399b3638d5f1f88d06b066867bae70d2f1d0d2c1fe30e3d7c"
+      }
+    }
+  }
+}
