@@ -64,7 +64,7 @@ The model selects actions; the host supplies execution arguments and checks auth
 | Same-command stair adaptation | Development seed 200: inverted samples **888→0**, tracking RMSE **0.233→0.064m/s**; the 30-second task changes from fail to pass. | [Stair adaptation](docs/GO2-STAIRS-AGENT-ADAPTATION.md) |
 | Registered reward and motor faults | Four new-seed runs recovered. In the motor case, three checks overturned the initial reward hypothesis and confirmed the actuator. | [End-to-end repair](docs/E2E-REWARD-DEMO.md) |
 | Robot and correction-scope transfer | ANYmal-C seed 2047 recovered. An expanded U1 correction recovered seeds 2051/2062, evaluated separately from model-selected runs. | [ANYmal-C](docs/ANYMAL-C-PORT.md) · [U1](docs/U1-SCOPE-EXTENSION.md) |
-| Continuing training after a reward fix | Registered comparison on new seeds 8301-8304: plain continuation recovered **1/4**, re-initializing the actor's last layer recovered **3/4**. A freshly initialized actor fitted to the faulty behavior recovered on **0 of 2** valid seeds. | [Recovery modes](docs/TRAINING-CORRECTION.md#출력층-조합과-actor-옮겨-심기-비교) |
+| Continuing training after a reward fix | Registered confirmation on new seeds 8401-8408: plain continuation recovered **0/8**, re-initializing the actor's last layer recovered **5/8**. A freshly initialized actor fitted to the faulty behavior recovered on **0 of 5** valid seeds, and the registered rule leaves the cause undetermined. | [Recovery modes](docs/TRAINING-CORRECTION.md#옮겨-심기-비교의-새-seed-확인) |
 
 Results are reported per registered task and run. The linked evidence includes protocols, model responses, training receipts and fixed evaluations. See also the [model comparisons](docs/NEMOTRON35-VALUE-COMPARISON.md), [VL checks](docs/VISUAL-INTEGRITY-OBSERVER.md) and [healthy-input tests](docs/T2-NO-INTERVENTION.md).
 
@@ -144,4 +144,4 @@ RL Triage는 Isaac Lab 로봇 정책이 과제에 실패했을 때, 학습 기�
 
 대표 수리 사례는 Nemotron 3.5를 사용한 seed 2311입니다. 보상 교정 뒤에도 추종 실패가 남자 두 번째 진단에서 갱신 횟수 검사를 선택했습니다. 검사에서 기대 20회·실제 4회를 확인했고, 등록된 PPO epoch 복원 후 고정 평가를 통과했습니다. 추종 오차는 1.219→1.163→0.142m/s였습니다. 생성 패치 고리에서는 진단과 실제 검사 뒤 모델이 수정 코드를 작성했습니다. 추가 개발 seed 5751·5752는 갱신 수 4→20회 복원과 함께 추종 오차가 각각 1.081→0.142, 1.186→0.154m/s로 개선됐습니다. 별도 CPU 결함 구현 두 건은 첫 패치 1/2, 한 번의 검사 피드백 수정 뒤 2/2가 통과했고 정상 구현 두 건은 호스트가 보존했습니다.
 
-계단 영상은 별도의 정책 적응 사례입니다. 같은 0.25m/s 명령을 유지한 개발 seed 200에서 뒤집힘 표본은 888→0으로 줄었습니다. 보상 결함을 고친 뒤 그대로 이어 학습한 정책은 사전등록한 새 seed 네 개 중 한 개만 회복했고, actor 마지막 층을 재설정하면 세 개가 회복했습니다. 모델의 검사 선택, 호스트의 등록 교정 실행, 학습과 평가 기록을 사례별로 연결해 공개합니다.
+계단 영상은 별도의 정책 적응 사례입니다. 같은 0.25m/s 명령을 유지한 개발 seed 200에서 뒤집힘 표본은 888→0으로 줄었습니다. 보상 결함을 고친 뒤 그대로 이어 학습한 정책은 사전등록한 새 seed 여덟 개에서 한 번도 회복하지 못했고, actor 마지막 층을 재설정하면 다섯 개가 회복했습니다. 모델의 검사 선택, 호스트의 등록 교정 실행, 학습과 평가 기록을 사례별로 연결해 공개합니다.
